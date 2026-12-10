@@ -10,12 +10,10 @@
 .home-feed{position:absolute;inset:0 0 74px;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:none}
 .home-content{position:relative;width:360px;min-height:702px;height:100%;background:#fff}
 .home-screen .home-bg{width:360px;height:702px}
-.cor-test #cor-stage{background:#fff}
+.cor-test #cor-stage{background:#fff;padding-bottom:env(safe-area-inset-bottom,0px)}
 .cor-test .phone #screen,.cor-test .home-screen{height:100%;min-height:0}
 .cor-test .home-feed,.cor-test .shopping-listing .sl-scroll{bottom:calc(50px + env(safe-area-inset-bottom,0px))}
-.cor-test .home-content{container-type:size}
-.cor-test .home-content::after{content:"";position:absolute;left:0;right:0;top:480px;bottom:0;pointer-events:none;background:url('home-market.webp') center bottom / 100% auto no-repeat}
-.cor-test .home-content::after{background-size:360px max(702px,100cqh)}
+.cor-test .home-content::after{content:"";position:absolute;left:0;right:0;top:480px;bottom:0;pointer-events:none;background:url('home-market.webp') center bottom / 100% 316.216216% no-repeat}
 .cor-test #screen .sl-bottom{height:calc(50px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);background:white}
 .cor-test #screen .sl-scroll{position:absolute;top:88px;height:auto}
 .cor-test #screen .home-screen,.cor-test #screen .shopping-listing{border-radius:0}
@@ -34,8 +32,8 @@
 .phone .cd-sheet .cd-coin,.phone .cd-sheet .fc-sp{z-index:2}
 .cor-test #screen .platinum-veil,.cor-test #screen .platinum-scene{height:100%;border-radius:0}
 .cor-test #screen .platinum-scene:not(.won):not(.lost) .stage{scale:var(--ticket-scale);transform-origin:top center}
-.cor-test #screen .platinum-scene:is(.won,.lost) h2.title{top:clamp(59px,12%,104px)}
-.cor-test #screen .platinum-scene:is(.won,.lost) .stage{top:max(160px,27%);scale:var(--result-scale);transform-origin:top center}
+.cor-test #screen .platinum-scene:is(.won,.lost) h2.title{top:var(--result-heading-top)}
+.cor-test #screen .platinum-scene:is(.won,.lost) .stage{top:var(--result-card-top);scale:var(--result-scale);transform-origin:top center}
 .cor-test #screen .platinum-scene.won .cta,.cor-test #screen .platinum-scene.lost .lose-actions .lb1{top:auto;bottom:calc(58px + env(safe-area-inset-bottom,0px))}
 .cor-test #screen .platinum-scene.won .win-rules,.cor-test #screen .platinum-scene.lost .lose-actions .lb2{top:auto;bottom:calc(20px + env(safe-area-inset-bottom,0px))}
 .cor-test #screen .platinum-scene .sbar{visibility:hidden}
@@ -50,3 +48,6 @@
  .cor-test:not(.no-motion) .cd-art .cd-card,.cor-test:not(.no-motion) .promo2 .pr-card{animation:ticket-float 2.8s ease-in-out infinite alternate}
  .cor-test:not(.no-motion) .cd-art .cd-coin,.cor-test:not(.no-motion) .promo2 .pr-coin{animation:coin-float 2.6s ease-in-out infinite alternate}
 }
+
+.cor-test #screen .platinum-scene.won .sub{top:calc(var(--result-heading-top) + 52px)}
+.cor-test #screen .platinum-scene:not(.won):not(.lost) .stage{margin-top:var(--scratch-gap)}

@@ -220,7 +220,10 @@ document.querySelectorAll('#scratch-settings .seg').forEach(group=>group.addEven
 $('#ps-thr').oninput=()=>{scratchOptions.thr=Number($('#ps-thr').value)/100;saveScratchOptions();syncScratchSettings();scene?.update({thr:scratchOptions.thr});};
 
 try{const saved=JSON.parse(localStorage.getItem(key));record=M.restore(saved)||M.create();}catch{record=M.create();storageAvailable=false;}
-{const v=new URLSearchParams(location.search).get('view');if(v==='recipient')recipient();else if(v==='onboarding')onboarding();else if(v==='listing')listing(homeScreen);else record.status==='unpaid'?homeScreen():order();}
+const entryParams = new URLSearchParams(location.search);
+const entryScenario = (entryParams.get('s') || location.hash.slice(1)).toLowerCase();
+const mobileTest = innerWidth <= 600 || ['win', 'lose', 'test'].includes(entryScenario);
+if (!mobileTest) {const v=entryParams.get('view');if(v==='recipient')recipient();else if(v==='onboarding')onboarding();else if(v==='listing')listing(homeScreen);else record.status==='unpaid'?homeScreen():order();}
 
 // Review annotations reuse the exact demo state and screens.
 window.prototypeReview={
@@ -246,9 +249,8 @@ window.prototypeDemo={
    Экран исследователя: выбрать сценарий и передать телефон. Респондент видит только приложение на весь экран,
    без панели показа, тех. подсказок и Android-статусбара. Вернуться к выбору: удерживать левый верхний угол 1,5 с. */
 (()=>{
- const q=new URLSearchParams(location.search),want=(q.get('s')||location.hash.slice(1)||'').toLowerCase();
- const phoneLike=Math.min(innerWidth,screen.width||innerWidth)<=600;
- if(!phoneLike&&!['win','lose','test'].includes(want))return;
+ if (!mobileTest) return;
+ const want = entryScenario;
  const phone=document.querySelector('.phone');if(!phone)return;
  document.body.classList.add('cor-test');
  let vm=document.querySelector('meta[name=viewport]');if(vm)vm.content='width=device-width,initial-scale=1,viewport-fit=cover';
@@ -277,13 +279,20 @@ window.prototypeDemo={
  function fit() {
    const width = viewport?.width || innerWidth;
    const height = viewport?.height || innerHeight;
-   const scale = Math.min(width, 500) / 360;
+   const availableWidth = width > height ? Math.min(width, height * .72) : width;
+   const scale = Math.min(availableWidth, 500) / 360;
    const header = 32;
    const logicalHeight = height / scale + header;
    stage.style.width = width + 'px';
    stage.style.height = height + 'px';
    phone.style.height = logicalHeight + 'px';
-   phone.style.setProperty('--result-scale', Math.min(1, Math.max(.45, (logicalHeight - 285) / 368)));
+   const headingTop = Math.max(62, Math.min(104, logicalHeight * .115));
+   const cardTop = headingTop + 115;
+   const safeBottom = parseFloat(getComputedStyle(stage).paddingBottom) || 0;
+   phone.style.setProperty('--result-heading-top', headingTop + 'px');
+   phone.style.setProperty('--result-card-top', cardTop + 'px');
+   phone.style.setProperty('--result-scale', Math.min(1, (logicalHeight - cardTop - 120 - safeBottom) / 368));
+   phone.style.setProperty('--scratch-gap', Math.max(12, Math.min(40, (logicalHeight - 580) / 4)) + 'px');
    phone.style.setProperty('--ticket-scale', Math.min(1, Math.max(.50, (logicalHeight - 250) / 420)));
    phone.style.transform = `translate(${(width - 360 * scale) / 2}px, ${-header * scale}px) scale(${scale})`;
  }
@@ -292,14 +301,14 @@ window.prototypeDemo={
  fit();
  const pick=document.createElement('div');pick.id='cor-pick';pick.setAttribute('aria-label','Выбор сценария');
  pick.innerHTML='<h1>Коридорный тест</h1><p>Выберите сценарий и&nbsp;передайте телефон. Начнётся с&nbsp;главной.</p><button type="button" data-o="win">С&nbsp;выигрышем</button><button type="button" data-o="lose">Без выигрыша</button><small>Вернуться к&nbsp;выбору: удерживать левый верхний угол экрана 1,5&nbsp;секунды.</small>';
- document.body.appendChild(pick);
- function start(o){const sel=document.querySelector('#outcome');pick.hidden=true;
+ document.body.appendChild(pick);stage.inert=true;
+ function start(o){const sel=document.querySelector('#outcome');pick.hidden=true;stage.inert=false;
   if(sel){sel.value=o;sel.onchange&&sel.onchange();}fit();}
  pick.addEventListener('click',e=>{const b=e.target.closest('button[data-o]');if(b)start(b.dataset.o);});
  if(want==='win'||want==='lose')start(want);
  // скрытый возврат к выбору: удержание левого верхнего угла
  let t=0,swallow=false;
- addEventListener('pointerdown',e=>{if(!pick.hidden)return;if(e.clientX<56&&e.clientY<56){clearTimeout(t);t=setTimeout(()=>{swallow=true;pick.hidden=false;},1500);}},true);
+ addEventListener('pointerdown',e=>{if(!pick.hidden)return;if(e.clientX<56&&e.clientY<56){clearTimeout(t);t=setTimeout(()=>{swallow=true;pick.hidden=false;stage.inert=true;},1500);}},true);
  const cancel=()=>{clearTimeout(t);if(swallow)setTimeout(()=>swallow=false,500);};addEventListener('pointerup',cancel,true);addEventListener('pointercancel',cancel,true);
  addEventListener('click',e=>{if(swallow){swallow=false;e.stopPropagation();e.preventDefault();}},true);
 })();
