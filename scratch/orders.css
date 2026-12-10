@@ -1,0 +1,58 @@
+/* Figma 533:60076 / 533:60298; current order products and amount remain data-driven. */
+.order-details{height:100%;position:relative;overflow:hidden;background:var(--market-background-primary);color:var(--market-text-primary);font:var(--market-type-body-s-regular);--orders-background-secondary:#f2f4f7;--orders-background-tertiary:#dee0e5;--orders-badge-info:#def6ff;--orders-badge-ready:#e8f8ed;--orders-badge-brand:#8967f1;--orders-text-tertiary:#8b8e99;--orders-border-strong:rgb(54 55 64 / 25%)}
+body.demo-shell .order-details button{font:inherit;border:0;background:transparent;padding:0}
+.od-statusbar{height:24px;display:flex;justify-content:space-between;padding:0 16px}
+.od-statusbar>div{display:flex;gap:2px}.od-statusbar img{filter:brightness(0)}
+.od-appbar{height:56px;position:relative;display:grid;place-items:center}
+body.demo-shell .phone .order-details .od-appbar h2{font:var(--market-type-title-s-semibold)}
+body.demo-shell .order-details .od-appbar>button{position:absolute;left:10px;top:8px;padding:6px;min-width:40px;min-height:40px}
+.od-scroll{position:absolute;inset:80px 0 78px;overflow-y:auto;overscroll-behavior-y:contain;touch-action:pan-y;scrollbar-width:none;background:var(--orders-background-secondary)}
+.od-tabs{display:flex;gap:16px;padding:0 16px;height:36px;background:var(--market-background-primary)}
+body.demo-shell .order-details .od-tabs>button{flex:1;position:relative;font:var(--market-type-body-m-regular)}
+.od-tabs .od-selected{color:var(--market-text-brand-primary)}
+.order-details[data-tab="all"] .od-tabs #orders-active{color:var(--orders-text-tertiary)}
+.order-details[data-tab="all"] .od-tabs #orders-all{color:var(--market-text-primary)}
+.od-tabs .od-selected:after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:url('../assets/orders-v3/final-533-60076-074ca.svg') center / 156px 2px no-repeat}
+.od-order{padding:24px 16px 16px;display:flex;flex-direction:column;gap:16px;background:var(--market-background-primary)}
+.od-order[hidden]{display:none}.od-order-status{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.od-badges{display:flex;gap:8px;margin-bottom:4px}
+body.demo-shell .order-details .od-badge{height:20px;display:flex;align-items:center;gap:4px;background:var(--orders-badge-info);border-radius:4px;padding:4px;font:var(--market-type-badge-m-semibold);letter-spacing:.1px;text-transform:uppercase;white-space:nowrap}
+body.demo-shell .order-details .od-cashback{background:var(--orders-badge-brand);color:var(--market-text-on-color-primary)}
+.od-cashback img{flex:none}
+.od-order-heading{display:flex;align-items:center;gap:4px}
+body.demo-shell .order-details .od-order-heading b{font:var(--market-type-body-m-semibold);white-space:nowrap}
+.od-order-heading button{display:grid;place-items:center}.od-order-status>p{color:var(--market-text-secondary)}
+body.demo-shell .order-details .od-products>b{font:var(--market-type-body-m-semibold);display:block;margin-bottom:12px}
+.od-photos{display:flex;gap:8px;margin-bottom:6px}.od-photos>img{width:72px;height:72px;border-radius:8px;object-fit:cover}.od-photos>img:first-child{border-radius:12px}.od-products>p{color:var(--market-text-secondary)}
+.od-info{display:flex;flex-direction:column;gap:8px}.od-info section{display:flex;flex-direction:column;gap:2px}
+body.demo-shell .phone .order-details .od-info h3{font:var(--market-type-body-s-semibold);margin:0}
+body.demo-shell .order-details .od-info p{font:var(--market-type-body-s-regular)}
+body.demo-shell .order-details .od-info .od-recipient p{font:var(--market-type-caption-m-regular)}
+.od-info button{display:flex;align-items:center;gap:4px;align-self:flex-start;color:var(--market-text-brand-primary);min-height:16px}
+body.demo-shell .order-details .od-hours{display:grid;grid-template-columns:100px 1fr;column-gap:8px;font:var(--market-type-caption-m-regular)}
+.od-hours span:nth-child(even){text-align:right}.od-paid{display:flex;justify-content:space-between;align-items:center}
+body.demo-shell .order-details .od-paid>b{font:var(--market-type-body-s-semibold)}
+.od-links{height:42.5px;display:flex;justify-content:space-between;align-items:center}
+body.demo-shell .order-details .od-links button{display:flex;gap:4px;align-items:center;color:var(--market-text-brand-primary);font:var(--market-type-body-m-regular);min-height:20px}
+.od-links img{flex:none}
+.od-expand{display:flex;flex-direction:column;align-items:flex-end;gap:12px;width:328px;margin-left:-16px}
+body.demo-shell .order-details .od-expand>button{display:flex;align-items:center;gap:4px;min-height:20px;color:var(--market-text-brand-primary);font:var(--market-type-body-m-regular)}
+.od-secondary{margin-top:8px}.order-details .od-ready{background:var(--orders-badge-ready)}
+.od-hours [hidden],.od-secondary[hidden],.od-expand[hidden],.od-cashback[hidden]{display:none}
+.od-bottom{position:absolute;bottom:.5px;left:0;width:360px;height:78px;background:var(--market-background-primary);border-top:.33px solid var(--orders-border-strong);padding-top:4px}
+.od-bottom nav{display:flex}
+body.demo-shell .order-details .od-bottom button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 0 2px;color:var(--orders-text-tertiary);font:var(--market-type-caption-s-semibold)}
+.order-details .od-bottom button.od-selected{color:var(--market-text-brand-primary)}
+.od-bottom img{display:block;width:28px;height:28px}.od-handle{padding:11px 0 8px;display:grid;place-items:center}.od-handle:after{content:'';width:134px;height:5px;background:#000;border-radius:2.5px}
+
+/* Figma 1279:63633: блок «Вернём» тихий — серая заливка, монета 24, две строки, шеврон. Без бейджа и без иллюстрации.
+   Карточка: отступы 10 сверху и снизу, зазор 8 между фото, строкой «N товара · сумма» и блоком. */
+.od-attach{position:relative;display:flex;flex-direction:column;gap:8px;padding:10px 0 0;background:var(--market-background-primary)}
+.od-attach .od-photos{margin:0}
+body.demo-shell .order-details .od-attach>.od-count{margin:0;font:400 12px/16px Inter,Arial,sans-serif;color:var(--market-text-secondary)}
+body.demo-shell .order-details .od-reward{position:relative;width:100%;display:flex;align-items:flex-start;gap:8px;padding:8px 0 16px;background:none;text-align:left;color:var(--market-text-brand-primary)}
+.od-reward-coin{flex:none;display:block;width:16px;height:16px}
+.od-reward-copy{position:relative;flex:1;min-width:0;display:flex;flex-direction:column}.od-reward-one .od-reward-copy{flex-direction:row;gap:4px}
+body.demo-shell .order-details .od-reward-copy>b{display:block;font:600 12px/16px Inter,Arial,sans-serif;white-space:nowrap;color:var(--market-text-brand-primary)}
+body.demo-shell .order-details .od-reward-copy>span{display:block;font:400 12px/16px Inter,Arial,sans-serif;color:var(--market-text-brand-primary);white-space:nowrap}
+.od-reward-chev{position:relative;flex:none;display:block;color:var(--market-text-secondary)}

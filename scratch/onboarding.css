@@ -1,0 +1,58 @@
+/* Figma 722:63963, B2C Typography New and Inverted Primary XL. */
+.onboarding-scene{position:relative;height:100%;width:360px;overflow:hidden;display:flex;flex-direction:column;padding:0 var(--market-spacing-600) 30px;isolation:isolate;color:var(--market-text-on-color-primary);background:radial-gradient(85% 42% at 50% 4%,#804effb3,transparent 72%),radial-gradient(70% 34% at 50% 50%,#6838f06b,transparent 72%),radial-gradient(90% 30% at 50% 104%,#be6eff38,transparent 70%),linear-gradient(180deg,#170845 0%,#0c042c 50%,#06021b 100%)}
+body.demo-shell .onboarding-scene .st-status{height:42px;flex:none;display:flex;justify-content:space-between;align-items:center;font:var(--market-type-body-m-semibold)}
+.onboarding-scene .st-signal{display:block;width:62px;height:12px}
+body.demo-shell .onboarding-scene .st-header{height:44px;flex:none;display:flex;justify-content:space-between;align-items:center;color:var(--market-text-on-color-secondary);font:var(--market-type-body-s-regular)}
+.onboarding-scene .st-header>span{width:254px}
+.onboarding-scene .st-close{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;background:none}
+.onboarding-scene .st-close img{display:block;width:24px;height:24px}
+.onboarding-scene .st-content{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--market-spacing-600);padding-top:var(--market-spacing-400)}
+.onboarding-scene .st-heading,.onboarding-scene .st-result{flex:none;display:flex;flex-direction:column;gap:var(--market-spacing-200);text-align:center}
+body.demo-shell .phone .onboarding-scene h2{margin:0;font:var(--market-type-headline-l-semibold);letter-spacing:0}
+body.demo-shell .onboarding-scene .st-condition{margin:0;font:var(--market-type-body-l-regular)}
+.onboarding-scene .st-art{height:306px;flex:none;position:relative}
+.onboarding-scene .st-art-inner{position:absolute;left:-12px;top:0;width:336px;height:306px}
+.onboarding-scene .st-card{position:absolute;left:72px;top:5px;display:block;width:192px;height:298px;object-fit:cover;border-radius:25.6px}
+.onboarding-scene .st-coin{position:absolute;left:150px;top:90px;width:114px;height:114px;object-fit:contain;filter:drop-shadow(0 12px 9px #44315a25)}
+body.demo-shell .onboarding-scene .st-win{margin:0;font:var(--market-type-body-l-semibold)}
+body.demo-shell .onboarding-scene .st-note{margin:0;font:var(--market-type-body-m-regular);color:var(--market-text-on-color-secondary)}
+.onboarding-scene .st-footer{flex:none}
+.phone .onboarding-scene .st-cta{display:flex;align-items:center;justify-content:center;width:100%;height:56px;min-height:56px;padding:var(--market-spacing-200) 20px;border:1px solid transparent;gap:var(--market-spacing-100);border-radius:var(--market-radius-300);background:var(--market-background-primary);color:var(--market-text-primary);font:var(--market-type-body-l-semibold);letter-spacing:0}
+.onboarding-scene .st-home{position:absolute;bottom:9px;left:50%;transform:translateX(-50%);width:104px;height:4px;border-radius:4px;background:var(--market-text-on-color-primary)}
+.onboarding-scene::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.05;background:url('../assets/onboarding-final/grain.png') top left/180px 180px}
+
+/* Крестик выровнен по правому полю 24 px: видимый крестик (около 10 px внутри иконки 24 px) упирается в поле 24 px, область нажатия 44 px выступает за него. */
+.onboarding-scene .st-close{margin-right:-17px}
+
+/* Аврора на онбординге (статика) */
+.onboarding-scene{background:linear-gradient(#170845,#0c042c 50%,#06021b)}
+.onboarding-scene::before,.onboarding-scene::after{content:"";position:absolute;left:-200px;top:7px;width:760px;height:760px;z-index:-1;pointer-events:none}
+.onboarding-scene::before{background:radial-gradient(circle 210px at 66% 34%,rgba(120,226,238,0.800) 0%,rgba(120,226,238,0.624) 18%,rgba(120,226,238,0.400) 38%,rgba(120,226,238,0.192) 58%,rgba(120,226,238,0.056) 80%,rgba(120,226,238,0.000) 100%),radial-gradient(circle 210px at 34% 66%,rgba(240,160,230,0.750) 0%,rgba(240,160,230,0.585) 18%,rgba(240,160,230,0.375) 38%,rgba(240,160,230,0.180) 58%,rgba(240,160,230,0.053) 80%,rgba(240,160,230,0.000) 100%);transform:rotate(20deg)}
+.onboarding-scene::after{background:radial-gradient(circle 230px at 30% 32%,rgba(160,140,255,0.850) 0%,rgba(160,140,255,0.663) 18%,rgba(160,140,255,0.425) 38%,rgba(160,140,255,0.204) 58%,rgba(160,140,255,0.060) 80%,rgba(160,140,255,0.000) 100%),radial-gradient(circle 230px at 70% 70%,rgba(150,130,255,0.750) 0%,rgba(150,130,255,0.585) 18%,rgba(150,130,255,0.375) 38%,rgba(150,130,255,0.180) 58%,rgba(150,130,255,0.053) 80%,rgba(150,130,255,0.000) 100%);transform:rotate(-40deg)}
+/* Стёртая полоса: под ней виден приз 100% */
+.onboarding-scene .st-card{border-radius:0}
+.onboarding-scene .st-reveal{position:absolute;left:72px;top:5px;width:192px;height:298px;border-radius:25.6px;overflow:hidden;pointer-events:none}
+.onboarding-scene .st-band{position:absolute;left:0;top:0;width:192px;height:267px;display:block;filter:blur(.9px)}
+.onboarding-scene .st-prize{position:absolute;left:96px;top:104px;transform:translate(-50%,-50%);font:700 50px/1.3 TTUzum,sans-serif;white-space:nowrap;background:linear-gradient(#ae87ff,#8650ff 48%,#5925ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+.onboarding-scene .st-coin{position:absolute;left:150px;top:90px;width:114px;height:114px;object-fit:contain;filter:drop-shadow(0 12px 9px #44315a25)}
+body.demo-shell .onboarding-scene .st-win{margin:0;font:var(--market-type-body-l-semibold)}
+body.demo-shell .onboarding-scene .st-note{margin:0;font:var(--market-type-body-m-regular);color:var(--market-text-on-color-secondary)}
+.onboarding-scene .st-footer{flex:none}
+.phone .onboarding-scene .st-cta{display:flex;align-items:center;justify-content:center;width:100%;height:56px;min-height:56px;padding:var(--market-spacing-200) 20px;border:1px solid transparent;gap:var(--market-spacing-100);border-radius:var(--market-radius-300);background:var(--market-background-primary);color:var(--market-text-primary);font:var(--market-type-body-l-semibold);letter-spacing:0}
+.onboarding-scene .st-home{position:absolute;bottom:9px;left:50%;transform:translateX(-50%);width:104px;height:4px;border-radius:4px;background:var(--market-text-on-color-primary)}
+.onboarding-scene::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.05;background:url('../assets/onboarding-final/grain.png') top left/180px 180px}
+
+/* Крестик выровнен по правому полю 24 px: видимый крестик (около 10 px внутри иконки 24 px) упирается в поле 24 px, область нажатия 44 px выступает за него. */
+.onboarding-scene .st-close{margin-right:-17px}
+
+/* Аврора на онбординге (статика) */
+.onboarding-scene{background:linear-gradient(#170845,#0c042c 50%,#06021b)!important}
+.onboarding-scene::before,.onboarding-scene::after{content:"";position:absolute;left:-200px;top:7px;width:760px;height:760px;z-index:-1;pointer-events:none}
+.onboarding-scene::before{background:radial-gradient(circle 210px at 66% 34%,rgba(120,226,238,0.800) 0%,rgba(120,226,238,0.624) 18%,rgba(120,226,238,0.400) 38%,rgba(120,226,238,0.192) 58%,rgba(120,226,238,0.056) 80%,rgba(120,226,238,0.000) 100%),radial-gradient(circle 210px at 34% 66%,rgba(240,160,230,0.750) 0%,rgba(240,160,230,0.585) 18%,rgba(240,160,230,0.375) 38%,rgba(240,160,230,0.180) 58%,rgba(240,160,230,0.053) 80%,rgba(240,160,230,0.000) 100%);transform:rotate(20deg)}
+.onboarding-scene::after{background:radial-gradient(circle 230px at 30% 32%,rgba(160,140,255,0.850) 0%,rgba(160,140,255,0.663) 18%,rgba(160,140,255,0.425) 38%,rgba(160,140,255,0.204) 58%,rgba(160,140,255,0.060) 80%,rgba(160,140,255,0.000) 100%),radial-gradient(circle 230px at 70% 70%,rgba(150,130,255,0.750) 0%,rgba(150,130,255,0.585) 18%,rgba(150,130,255,0.375) 38%,rgba(150,130,255,0.180) 58%,rgba(150,130,255,0.053) 80%,rgba(150,130,255,0.000) 100%);transform:rotate(-40deg)}
+/* Стёртая полоса: под ней виден приз 100% */
+.onboarding-scene .st-card{border-radius:0}
+.onboarding-scene .st-coin{left:190px;top:126px}
+.onboarding-scene .st-cap{position:absolute;left:72px;width:192px;text-align:center;font:800 10px/12px Inter,sans-serif;letter-spacing:.24em;text-indent:.24em;color:rgba(122,112,166,.82);text-shadow:0 1px 0 rgba(255,255,255,.55);pointer-events:none;white-space:nowrap}
+.onboarding-scene .st-cap-t{top:23px}
+.onboarding-scene .st-cap-b{top:271px}

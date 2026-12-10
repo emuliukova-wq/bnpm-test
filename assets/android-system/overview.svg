@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Square" opacity="1">
+<g id="Vector">
+<use xlink:href="#stroke0_0_404" fill="#FF0000" style="mix-blend-mode:saturation"/>
+<use xlink:href="#stroke0_0_404" fill="white" style="mix-blend-mode:difference"/>
+<use xlink:href="#stroke0_0_404" fill="white" style="mix-blend-mode:saturation"/>
+<use xlink:href="#stroke0_0_404" fill="white" style="mix-blend-mode:overlay"/>
+<use xlink:href="#stroke0_0_404" fill="black" style="mix-blend-mode:overlay"/>
+<use xlink:href="#stroke0_0_404" fill="white" style="mix-blend-mode:overlay"/>
+<use xlink:href="#stroke0_0_404" fill="black" style="mix-blend-mode:overlay"/>
+</g>
+</g>
+<defs>
+<path id="stroke0_0_404" d="M15.2889 3.2H4.71112C3.88001 3.2 3.20001 3.88 3.20001 4.71111V15.2889C3.20001 16.12 3.88001 16.8 4.71112 16.8H15.2889C16.12 16.8 16.8 16.12 16.8 15.2889V4.71111C16.8 3.88 16.12 3.2 15.2889 3.2Z"/>
+</defs>
+</svg>

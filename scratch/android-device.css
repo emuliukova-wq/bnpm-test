@@ -1,0 +1,43 @@
+/* One Android system frame, outside screen renderers and animated sheets. */
+.phone{--device-status-color:#1f2026;--device-status-filter:brightness(0);--device-nav-filter:brightness(0);--device-nav-background:transparent}
+.phone:has(#screen :is(.onboarding-scene,.recipient-scene,.platinum-scene,.order-profile)){--device-status-color:#fff;--device-status-filter:brightness(0) invert(1)}
+.phone:has(#screen :is(.onboarding-scene,.recipient-scene,.platinum-scene)){--device-nav-filter:brightness(0) invert(1);--device-nav-background:transparent}
+.phone:has(#screen .platinum-scene.light){--device-status-color:#1f2026;--device-status-filter:brightness(0);--device-nav-filter:brightness(0)}
+.phone:has(#screen :is(.campaign-veil,.info-sheet,.promo-sheet,.android-share-layer)){--device-nav-filter:brightness(0);--device-nav-background:transparent}
+.phone:has(#screen .promo-sheet){--device-status-color:#1f2026;--device-status-filter:brightness(0)}
+/* Официальный Android Status bar: B2C System (Native) components, «Status bar» — 32 px, время 13 px, отступы 16 px. */
+#android-device-status{position:absolute;inset:0 0 auto;height:32px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;z-index:100;pointer-events:none;color:var(--device-status-color);font:500 13px/15px Roboto,"Google Sans","Helvetica Neue",Arial,sans-serif;letter-spacing:0}
+#android-device-status .device-signals{display:flex;align-items:center;gap:10px;height:32px}
+#android-device-status .device-signals>svg{display:block;flex:none}
+#android-device-status .device-battery{display:flex;align-items:center;gap:4px}
+#android-device-status .device-battery>svg{display:block}
+#android-device-nav{display:none!important;position:absolute;inset:auto 0 0;height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 72px;background:var(--device-nav-background);z-index:100;pointer-events:none}
+#android-device-nav img{display:block;width:20px;height:20px;filter:var(--device-nav-filter)}
+#screen :is(.statusbar,.sl-status,.op-status,.od-statusbar,.campaign-status,.st-status,.dr-status,.sbar,.promo-sheet-status){visibility:hidden !important}
+#screen .listing-system-nav{visibility:hidden !important}
+/* Шторки отмены: полоса системной навигации остаётся белой, чтобы шторка доходила до нижнего края (48 px от кнопки, как в Figma); иконки скрыты. */
+#screen .cancel-system-nav{height:32px;padding:0;background:var(--market-background-primary)}#screen .cancel-system-nav{position:relative}#screen .cancel-system-nav img{visibility:hidden}#screen .cancel-system-nav::after{content:"";position:absolute;left:calc(50% - 67px);bottom:8px;width:134px;height:5px;border-radius:2.5px;background:#000}
+#screen .android-share-nav{opacity:0}
+/* Reserve the same 44px for system navigation, without covering product actions. */
+#screen :is(.home-indicator,.campaign-home){height:24px;min-height:24px;flex:none}
+#screen .onboarding-scene{padding-bottom:56px}
+#screen.checkout-v3 .bottom{height:158px}
+#screen.checkout-v3 .checkout-body{height:calc(100% - 262px)}
+#screen .campaign-listing-sheet{height:540px}
+#screen .campaign-winner-sheet{height:395px}
+#screen .reward-sheet-layout{height:431px}
+#screen .reward-sheet-layout>footer{height:103px}
+#screen .cart-bottom{top:auto;bottom:0}
+#screen .cart-scroll{height:475px}
+
+/* Онбординг по макету 722:63963: без системной Android-навигации, только Home Indicator. */
+.phone:has(#screen .onboarding-scene) #android-device-nav{display:none}
+#screen .onboarding-scene :is(.st-home,.home-indicator,.campaign-home){visibility:visible!important}
+.phone:has(#screen .shx-sheet){--device-nav-filter:brightness(0) invert(1);--device-nav-background:transparent}
+/* Системную навигацию Android не рисуем: на реальном телефоне её рисует сама система. Место под неё оставляем пустым, чтобы раскладка не сдвигалась. */
+#screen :is(.navb,.android-system-nav,.cancel-system-nav,.listing-system-nav) *{visibility:hidden!important}
+#android-device-nav{display:none!important}
+#screen :is(.cancel-system-nav,.participation-home,.sl-handle,.od-handle,.campaign-home,.android-system-nav,.android-nav,.st-home,.home-indicator)::after,
+#screen :is(.cancel-system-nav,.participation-home,.sl-handle,.od-handle,.campaign-home,.android-system-nav,.android-nav,.st-home,.home-indicator)::before,
+#screen :is(.st-home,.home-indicator) *,#screen :is(.listing-system-nav,.cd-nav,.wl-nav) span{visibility:hidden!important}
+#screen .onboarding-scene .st-home,#screen .st-home{background:transparent!important}

@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="15" height="24" viewBox="0 0 15 24" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Wifi">
+<g id="shape">
+<use xlink:href="#stroke0_0_168" fill="#FF0000" style="mix-blend-mode:saturation"/>
+<use xlink:href="#stroke0_0_168" fill="white" style="mix-blend-mode:difference"/>
+<use xlink:href="#stroke0_0_168" fill="white" style="mix-blend-mode:saturation"/>
+<use xlink:href="#stroke0_0_168" fill="white" style="mix-blend-mode:overlay"/>
+<use xlink:href="#stroke0_0_168" fill="black" style="mix-blend-mode:overlay"/>
+<use xlink:href="#stroke0_0_168" fill="white" style="mix-blend-mode:overlay"/>
+<use xlink:href="#stroke0_0_168" fill="black" style="mix-blend-mode:overlay"/>
+</g>
+</g>
+<defs>
+<path id="stroke0_0_168" d="M14.9441 8.32408L7.50109 18L0.0558815 8.32123C1.8866 6.28242 4.5429 5 7.49872 5C10.4559 5 13.1133 6.28362 14.9441 8.32408Z"/>
+</defs>
+</svg>

@@ -1,0 +1,67 @@
+/* B2C Core Components (NEW), Light palette; sources in DESIGN-SOURCES.md. */
+:root{
+ --market-background-tertiary:#dee0e5;
+ --market-background-black:#1f2026;
+ --market-text-tertiary:#8b8e99;
+ --market-text-positive:#009c38;
+ --market-border-regular:#36374033;
+ --market-border-strong:#36374040;
+ --market-radius-150:6px;
+ --market-radius-200:8px;
+ --market-radius-250:10px;
+ --market-radius-400:16px;
+ --market-radius-500:20px;
+ --market-radius-600:24px;
+ --market-spacing-50:2px;
+ --market-spacing-75:6px;
+ --market-spacing-125:10px;
+ --market-spacing-150:12px;
+ --market-spacing-500:20px;
+ --market-background-primary:#fff;
+ --market-background-secondary:#f0f2f5;
+ --market-background-brand-primary:#7000ff;
+ --market-background-brand-subtle:#f0f0ff;
+ --market-background-overlay:rgb(0 0 0 / 30%);
+ --market-text-primary:#1f2026;
+ --market-text-secondary:#656773;
+ --market-text-brand-primary:#7f4dff;
+ --market-text-on-color-primary:#fff;
+ --market-text-on-color-secondary:rgb(255 255 255 / 70%);
+ --market-icon-primary:#1f2026;
+ --market-font-family-title:TTUzum,Arial,sans-serif;
+ --market-font-family-body:Inter,Arial,sans-serif;
+ --market-font-weight-title-semibold:600;
+ --market-font-weight-body-semibold:600;
+ --market-font-weight-body-regular:400;
+ --market-font-size-body-l:16px;
+ --market-font-line-height-body-l:20px;
+ --market-font-size-body-m:14px;
+ --market-font-line-height-body-m:18px;
+ --market-button-l-height:48px;
+ --market-radius-300:12px;
+ --market-border-25:1px;
+ --market-spacing-100:4px;
+ --market-spacing-200:8px;
+ --market-spacing-400:16px;
+ --market-spacing-600:24px;
+}
+.market-ds-button{
+ display:flex;align-items:center;justify-content:center;gap:var(--market-spacing-100);
+ min-height:var(--market-button-l-height);height:var(--market-button-l-height);
+ padding:var(--market-spacing-100) var(--market-spacing-400);
+ border:var(--market-border-25) solid transparent;border-radius:var(--market-radius-300);
+ background:var(--market-background-brand-primary);color:var(--market-text-on-color-primary);
+ font:var(--market-font-weight-body-semibold) var(--market-font-size-body-l)/var(--market-font-line-height-body-l) var(--market-font-family-body);
+ letter-spacing:0;overflow:hidden;
+}
+.market-ds-button>span{display:flex;align-items:center;justify-content:center;min-height:24px;padding:0 var(--market-spacing-100)}
+.market-ds-link{padding:0;min-height:20px;background:none;color:var(--market-text-brand-primary);font:var(--market-font-weight-body-regular) var(--market-font-size-body-m)/var(--market-font-line-height-body-m) var(--market-font-family-body);text-decoration:underline;text-decoration-thickness:var(--market-border-25);text-underline-offset:3px}
+.market-ds-close{display:grid;place-items:center;width:56px;height:56px;padding:16px;border:0;border-radius:0;background:none;color:var(--market-icon-primary)}
+.market-ds-close img{display:block;width:24px;height:24px}
+.market-ds-button:focus-visible,.market-ds-link:focus-visible,.market-ds-close:focus-visible{outline:3px solid var(--market-text-brand-primary);outline-offset:3px}
+
+/* One approved DS dismiss icon for every existing product close control. */
+body.demo-shell .phone button[aria-label="Закрыть"]{display:grid;place-items:center;isolation:isolate}
+body.demo-shell .phone button[aria-label="Закрыть"]>img,body.demo-shell .phone button[aria-label="Закрыть"]>svg{visibility:hidden;grid-area:1 / 1}
+body.demo-shell .phone button[aria-label="Закрыть"]:after{content:"";grid-area:1 / 1;width:24px;height:24px;background:url('../assets/ds-core-new/dismiss-duocolor.svg') center / 24px 24px no-repeat;pointer-events:none}
+body.demo-shell .phone :is(.xbtn,#recipient-close,.referral-close)[aria-label="Закрыть"]{background:transparent}

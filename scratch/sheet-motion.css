@@ -1,0 +1,15 @@
+/* One motion language for campaign sheets and the desktop share preview. */
+.campaign-veil{background:transparent}
+.campaign-veil::before{content:"";position:absolute;inset:0;background:var(--market-background-overlay);pointer-events:none}
+.campaign-veil::before,.android-share-scrim{opacity:1;animation:none;transition:opacity 250ms ease-out}
+.campaign-veil>section>div,.android-share-sheet{transform:translateY(0);animation:none;transition:transform 320ms cubic-bezier(.2,0,0,1)}
+.campaign-veil.sheet-closing::before,.sheet-closing .android-share-scrim{opacity:0;transition-duration:240ms}
+.campaign-veil.sheet-closing>section>div,.sheet-closing .android-share-sheet{transform:translateY(calc(100% + var(--sheet-outset,16px)));transition-duration:240ms;transition-timing-function:ease-out}
+@starting-style{
+ .campaign-veil::before,.android-share-scrim{opacity:0}
+ .campaign-veil>section>div,.android-share-sheet{transform:translateY(calc(100% + var(--sheet-outset,16px)))}
+}
+.no-motion .campaign-veil::before,.no-motion .android-share-scrim,.no-motion .campaign-veil>section>div,.no-motion .android-share-sheet{transition:none}
+@media(prefers-reduced-motion:reduce){
+ .campaign-veil::before,.android-share-scrim,.campaign-veil>section>div,.android-share-sheet{transition:none}
+}

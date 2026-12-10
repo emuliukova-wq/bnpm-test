@@ -1,0 +1,6 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="8" height="13" viewBox="0 0 8 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Battery">
+<path id="Vector" opacity="0.1" d="M6 0H2V1H1C0.447715 1 0 1.44772 0 2V12C0 12.5523 0.447715 13 1 13H7C7.55228 13 8 12.5523 8 12V2C8 1.44772 7.55228 1 7 1H6V0Z" fill="#1F2026"/>
+<path id="Vector_2" d="M8 7H0V12C0 12.5523 0.447715 13 1 13H7C7.55228 13 8 12.5523 8 12V7Z" fill="#1F2026"/>
+</g>
+</svg>

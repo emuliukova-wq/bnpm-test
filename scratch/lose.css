@@ -1,0 +1,41 @@
+/* Без выигрыша · экран-набросок, Figma 1337:68066 */
+.phone:has(#screen .lose-scene){--device-status-color:#fff;--device-status-filter:brightness(0) invert(1);--device-nav-filter:brightness(0) invert(1);--device-nav-background:transparent}
+.lose-veil{position:absolute;inset:0;z-index:10;overflow:hidden}
+.lose-scene{position:absolute;inset:0;outline:none;overflow:hidden;background:linear-gradient(180deg,#170845 0%,#0c042c 50%,#06021b 100%);color:#fff;font-family:Inter,Arial,sans-serif}
+.lose-scene .lg{position:absolute;border-radius:50%;pointer-events:none}
+.lose-scene .grain{position:absolute;inset:0;background:url(../assets/onboarding-final/grain.png) 0 0/180px 390px;opacity:.055;pointer-events:none;mix-blend-mode:normal}
+.lose-scene .lh{position:absolute;left:24px;top:44px;height:34px;display:flex;align-items:center;font:600 14px/18px Inter,Arial,sans-serif;color:rgba(255,255,255,.88);margin:0}
+.lose-scene .lx svg{width:20px!important;height:20px!important}
+.lose-scene .lx{position:absolute;left:307px;top:45px;width:32px;height:32px;border-radius:16px;background:rgba(255,255,255,.3);border:0;padding:0;display:grid;place-items:center;cursor:pointer}
+.lose-scene .lx:focus-visible{outline:2px solid #fff;outline-offset:1px}
+.lose-scene h2#lose-title{position:absolute;left:15px;top:104px;width:330px;margin:0;text-align:center;font-family:TTUzum,Arial,sans-serif!important;font-size:42px!important;line-height:46px!important;font-weight:700!important;letter-spacing:-1px;color:#fff;white-space:pre-line}
+.lose-scene .ls{position:absolute;left:24px;width:312px;margin:0;text-align:center;font:400 16px/20px Inter,Arial,sans-serif;color:#fff;opacity:.92}
+.lose-scene .ls b{font-weight:700}
+.lose-scene .lp{position:absolute;left:30px;top:304px;width:300px;height:72px;border-radius:16px;background:#f0f0ff;display:flex;align-items:center;padding:0 16px;box-sizing:border-box;border:0;text-align:left;cursor:pointer}
+.lose-scene .lp img{width:40px;height:40px;border-radius:8px;background:#fff;flex:none;object-fit:cover}
+.lose-scene .lp span{width:172px;margin-left:16px;font:400 16px/20px Inter,Arial,sans-serif;color:#1f2026}
+.lose-scene .lp svg{margin-left:auto;margin-right:0;flex:none}
+@media (prefers-reduced-motion:no-preference){.lose-enter .lose-scene{animation:lose-in .32s ease-out both}}
+@keyframes lose-in{from{opacity:0}to{opacity:1}}
+
+.lose-scene .lx-i{position:relative;width:16px;height:16px;display:block}
+.lose-scene .lx-i:before,.lose-scene .lx-i:after{content:"";position:absolute;left:0.5px;top:7px;width:15px;height:1.8px;border-radius:1px;background:#fff;transform:rotate(45deg)}
+.lose-scene .lx-i:after{transform:rotate(-45deg)}
+body.demo-shell .phone .lose-scene .lx[aria-label="Закрыть"]:after{content:none}
+body.demo-shell .phone .lose-scene .lx .lx-i{grid-area:1 / 1}
+
+.lose-scene .lc{position:absolute;left:0;right:0;top:96px;padding:0 24px;display:flex;flex-direction:column;align-items:center;text-align:center;z-index:2}
+body.demo-shell .phone .lose-scene h2#lose-title{position:static!important;width:auto!important;margin:0!important;font:700 40px/44px TTUzum,Arial,sans-serif!important;letter-spacing:-1px!important;color:#fff!important;white-space:normal!important}
+.lose-scene .lsub{margin:12px 0 0;font:400 16px/20px var(--market-font-family-body,Inter),sans-serif;color:rgba(255,255,255,.92);max-width:260px;text-wrap:balance}
+.lose-scene .lpl{margin-top:32px;width:100%;display:flex;flex-direction:column;gap:8px;text-align:left}
+.lose-scene .lp1,.lose-scene .lp2{display:flex;align-items:center;gap:12px;padding:12px 16px 12px 12px;border-radius:16px}
+.lose-scene .lp1{background:#f0f0ff;color:#1f2026}.lose-scene .lp1 img{width:44px;height:44px;border-radius:12px;flex:none}
+.lose-scene .lp2{background:linear-gradient(135deg,#7000ff,#4300ad);color:#fff;box-shadow:0 10px 30px rgba(112,0,255,.35)}
+.lose-scene .lx2{flex:none;width:44px;height:44px;border-radius:12px;background:#fff;color:#7000ff;display:grid;place-items:center;font:700 20px/24px TTUzum,Arial,sans-serif}
+.lose-scene .lp1 b,.lose-scene .lp2 b{display:block;font:600 16px/20px var(--market-font-family-body,Inter),sans-serif}
+.lose-scene .lp1 span,.lose-scene .lp2 span{display:block;font:400 14px/18px var(--market-font-family-body,Inter),sans-serif;margin-top:2px}
+.lose-scene .lp1 span{color:#5e6070}.lose-scene .lp2 span{color:rgba(255,255,255,.86)}
+.lose-scene .lft{position:absolute;left:0;right:0;bottom:24px;padding:12px 16px 16px;display:flex;flex-direction:column;gap:12px;z-index:2}
+body.demo-shell .phone .lose-scene .lft button{height:48px;min-height:48px;border:0;border-radius:12px;font:500 16px/20px var(--market-font-family-body,Inter),sans-serif;cursor:pointer}
+body.demo-shell .phone .lose-scene .lb1{background:#7000ff;color:#fff}
+body.demo-shell .phone .lose-scene .lb2{background:#fff;color:#1f2026}

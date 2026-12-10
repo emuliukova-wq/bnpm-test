@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Home" opacity="0.3">
+<g id="Union">
+<use xlink:href="#stroke0_0_1366" fill="#FF0000" style="mix-blend-mode:saturation"/>
+<use xlink:href="#stroke0_0_1366" fill="white" style="mix-blend-mode:difference"/>
+<use xlink:href="#stroke0_0_1366" fill="white" style="mix-blend-mode:saturation"/>
+<use xlink:href="#stroke0_0_1366" fill="white" style="mix-blend-mode:overlay"/>
+<use xlink:href="#stroke0_0_1366" fill="black" style="mix-blend-mode:overlay"/>
+<use xlink:href="#stroke0_0_1366" fill="white" style="mix-blend-mode:overlay"/>
+<use xlink:href="#stroke0_0_1366" fill="black" style="mix-blend-mode:overlay"/>
+</g>
+</g>
+<defs>
+<path id="stroke0_0_1366" d="M10.0002 1.8C14.5288 1.80011 18.2004 5.47153 18.2004 10.0002C18.2003 14.5288 14.5288 18.2003 10.0002 18.2004C5.47151 18.2004 1.80009 14.5288 1.79999 10.0002C1.79999 5.47146 5.47145 1.8 10.0002 1.8ZM10.0002 2.8C6.02373 2.8 2.79999 6.02375 2.79999 10.0002C2.80009 13.9766 6.0238 17.2004 10.0002 17.2004C13.9765 17.2003 17.2003 13.9765 17.2004 10.0002C17.2004 6.02381 13.9765 2.80011 10.0002 2.8ZM10.05 3.8C13.5018 3.8 16.3 6.59822 16.3 10.05C16.3 13.5018 13.5018 16.3 10.05 16.3C6.59821 16.3 3.79999 13.5018 3.79999 10.05C3.79999 6.59822 6.59821 3.8 10.05 3.8Z"/>
+</defs>
+</svg>

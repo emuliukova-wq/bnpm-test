@@ -1,0 +1,99 @@
+/* Figma 533:59210, 360 × 809 in Figma, shown at 800. The initial view matches its scrolled state. */
+.phone:has(>#screen.checkout-v3){height:800px}
+.checkout-v3-top{height:104px;background:#fff;border-radius:0 0 20px 20px}
+.checkout-v3 .statusbar{font:500 14px/20px Inter;color:#000}
+.checkout-v3 .signals img{display:block}
+.checkout-v3 .toolbar h2{font:600 18px/22px TTUzum;margin:0;top:17px}
+.checkout-v3 .checkout-body{height:calc(100% - 234px);padding-top:8px}
+.checkout-v3 .section-title{margin:0;font:600 20px/24px TTUzum}
+.checkout-v3 .payments{display:flex;flex-direction:column;gap:4px}
+.checkout-v3 .payment{margin:0;height:54px;min-height:0;padding:8px 12px;gap:10px;font:400 14px/18px Inter;color:var(--ink);border-color:rgba(54,55,64,.2)}
+.checkout-v3 .payment>img{flex:none;display:block}
+.checkout-v3 .payment small{margin-top:4px;font:400 12px/16px Inter;color:var(--muted)}
+.checkout-v3 .uzum-option{border:2px solid var(--ink);border-radius:16px;padding:10px;background:#fff;flex:none}
+.checkout-v3 .uzum-option .payment{height:40px;padding:0;border:0;border-radius:0;gap:12px;font:400 14px/20px Inter;background:none}
+.checkout-v3 .uzum-option .payment small{color:var(--muted)}
+.checkout-v3 .chance{margin-top:8px;background:#f0f2f5;border-radius:12px;display:flex;flex-direction:column;color:var(--ink);padding:0;height:auto}
+.checkout-v3-placeholder{height:24px;width:24px;flex:none;background:white;border-radius:8px}
+.checkout-v3 .checkout-v3-postpaid{height:130px;display:grid;grid-template-columns:32px 1fr;column-gap:10px;row-gap:8px;align-items:start;padding:8px 12px 12px}
+.checkout-v3-warning{grid-column:1/-1;display:flex;align-items:flex-start;gap:10px;padding:8px 10px;height:64px;border-radius:8px;background:var(--market-background-brand-subtle);color:var(--brand)}
+.checkout-v3-warning>img{flex:none;display:block}
+.checkout-v3-warning p{font:400 11px/16px Inter;margin:0;min-width:0}
+.checkout-v3 .bottom{height:130px;padding:12px 16px 0;box-shadow:0 -6px 12px -3px #1f20260a,0 -12px 24px -6px #1f202614}
+.checkout-v3 .checkout-total{height:22px;font:400 14px/18px Inter}
+.checkout-v3 .checkout-total b{font:600 18px/22px TTUzum}
+.checkout-v3 .primary{font:600 16px/20px Inter;height:48px;padding:12px 16px}
+.checkout-v3 .home-indicator{margin:12px -16px 0}
+.checkout-v3 .promo-heading{display:flex;align-items:center;justify-content:space-between;padding-right:16px}
+.checkout-v3 .promo-heading>img{display:block;flex:none}
+.checkout-v3 .promos{display:flex;overflow-x:auto;gap:12px;padding:8px 16px 16px;scrollbar-width:none}
+.checkout-v3 .promo{position:relative;width:312px;height:92px;flex:none;display:flex;gap:20px;background:var(--surface);border-radius:16px;overflow:hidden;padding:0}
+.checkout-v3 .promo-copy{position:relative;flex:1;min-width:0;padding:12px 4px 12px 16px;font:600 12px/16px Inter}
+.checkout-v3 .promo-copy>button{display:block;margin-top:8px;padding:6px 8px;border-radius:6px;background:#e6e6eb;color:var(--ink);font:500 10px/16px Inter;white-space:nowrap}
+.checkout-v3 .promo-copy>img{position:absolute;right:4px;top:28px}
+.checkout-v3 .promo-image{position:relative;width:92px;height:92px;flex:none;overflow:hidden}
+.checkout-v3 .promo-image img{width:100%;height:100%;object-fit:cover}
+.checkout-v3 .promo:first-child .promo-image img{position:absolute;left:6.42%;top:-22.83%;width:111.63%;height:129.56%}
+.checkout-v3-perforation{position:absolute;right:96px;top:-6px;width:12px;height:104px}
+.checkout-v3-perforation img{display:block}
+.checkout-v3-all-promos{flex:none;width:188px;height:92px;border-radius:16px;background:var(--surface);font:600 12px/16px Inter;padding:12px;text-align:left}
+
+.checkout-v3-installment{width:32px;height:32px;display:block;padding:2px;flex:none}
+.participation-overlay{padding-top:36px}
+.participation-overlay>section{height:100%}
+.participation-sheet{position:relative;height:100%;width:100%;background:#fff;border-radius:20px 20px 0 0;display:flex;flex-direction:column;color:var(--ink)}
+.participation-scroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.participation-content{padding:48px 24px 24px;display:flex;flex-direction:column;gap:24px}
+.participation-logo{display:flex;justify-content:center}
+.participation-logo img{display:block;width:207px;height:43px;object-fit:cover}
+.phone #participation-title{font:700 36px/44px TTUzum;margin:0}
+.participation-content p{font:400 14px/18px Inter;color:var(--muted);margin:0}
+.participation-art{height:227.327px;width:312px;position:relative;flex:none}
+.participation-art>div{position:absolute;left:49.248px;top:48.9925px;width:209.646px;height:151.974px;transform:rotate(-8.11deg)}
+.participation-art>div>img{display:block;width:100%;height:100%;object-fit:cover}
+.participation-art>.participation-popper{position:absolute;left:7.36px;top:114.12px;width:113.204px;height:113.204px;object-fit:cover}
+.participation-content ol{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:20px}
+.participation-content li{display:flex;align-items:flex-start;gap:12px}
+.participation-content li>span{width:28px;height:28px;flex:none;border-radius:14px;background:var(--surface);display:grid;place-items:center;font:400 14px/18px Inter}
+.participation-content li>div{min-width:0;display:flex;flex-direction:column;gap:4px}
+.participation-content b{font:600 16px/20px Inter}
+.participation-next{padding:16px;background:var(--surface);border-radius:16px;display:flex;flex-direction:column;gap:8px}
+.participation-sheet>footer{flex:none;background:#fff;padding:16px 16px 0}
+.participation-sheet>footer>.primary{height:48px;font:600 16px/20px Inter}
+.participation-home{height:50px;padding:37px 0 8px;display:flex;justify-content:center}
+.participation-home:after{content:'';width:134px;height:5px;border-radius:2.5px;background:black}
+.participation-sheet .campaign-close{right:8px;top:12px}
+.application-boundary-overlay>section{max-height:calc(100% - 36px);overflow-y:auto}
+.application-boundary{padding:24px;display:flex;flex-direction:column;gap:20px;background:#fff;border-radius:20px;color:var(--ink)}
+.phone #application-boundary-title{font:600 32px/40px TTUzum;margin:0}
+.application-boundary p{font:400 14px/18px Inter;color:var(--muted)}
+.application-boundary .primary{margin:16px 0;text-align:center;text-decoration:none;font:600 16px/20px Inter}
+
+.checkout-v3 .signals img{filter:brightness(0)}
+
+.participation-has-card #participation-title,.participation-has-card .participation-lead{text-align:center}.participation-coin{position:absolute;overflow:hidden}.participation-coin img{position:absolute;left:0;top:-14.29%;width:114.29%;height:114.29%}.participation-has-card .participation-next{flex-direction:row;align-items:center;gap:8px}.participation-next>div{min-width:0;display:flex;flex-direction:column;gap:4px}.participation-next>img{flex:none;display:block}
+
+.participation-next>div{gap:8px}.participation-has-card .participation-next>div{gap:4px}
+
+.checkout-v3 .uzum-option{position:relative}
+.checkout-v3 .uzum-benefit-tag{position:absolute;right:10px;top:-6px;height:16px;padding:0 6px;border-radius:4px;background:var(--market-background-brand-primary);color:#fff;font:400 11px/16px Inter,system-ui,sans-serif;white-space:nowrap}
+
+.checkout-v3 .chance-head{display:flex;align-items:center;gap:8px;padding:8px}
+.checkout-v3 .chance-divider{display:block;height:1px;margin:0 8px;background:rgba(54,55,64,.2)}
+.checkout-v3 .chance-coin{flex:none;width:24px;height:24px;display:block}
+.checkout-v3 .chance-coin img{display:block;width:24px;height:24px;object-fit:contain}
+.checkout-v3 .chance-head b{flex:1;min-width:0;font:400 12px/16px Inter,system-ui,sans-serif;color:var(--ink)}
+.checkout-v3 .chance p{margin:0;padding:8px;font:400 12px/16px Inter,system-ui,sans-serif;color:#656773}
+.checkout-v3 .uzum-benefit-tag{top:-8px}
+
+/* Выбор способа оплаты: два состояния Figma 533:59210 (выбрана карта Uzum) и 1202:59929 (выбрана «Картой онлайн») */
+.checkout-v3 .pay-pick{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.checkout-v3 .pay-pick:focus-visible{outline:2px solid #8963ff;outline-offset:2px}
+.checkout-v3 .chance-b{display:none;align-items:center;gap:8px;padding:8px;font:400 12px/16px Inter,system-ui,sans-serif;color:var(--ink)}
+.checkout-v3 .chance-b span:last-child{flex:1;min-width:0}
+.checkout-v3 .payments[data-sel=online] .uzum-option{border:1px solid rgba(54,55,64,.2);padding:11px}
+.checkout-v3 .payments[data-sel=online] .chance-head,.checkout-v3 .payments[data-sel=online] .chance p,.checkout-v3 .payments[data-sel=online] .chance-divider{display:none}
+.checkout-v3 .payments[data-sel=online] .chance-b{display:flex}
+.checkout-v3 .payments[data-sel=online] .payment.pay-online{border:2px solid var(--ink);padding:7px 11px}
+.checkout-v3 .checkout-total b.checkout-total-plain{color:#1f2026}
+.checkout-v3 .primary:disabled{background:#e4e5eb;color:#9a9ca8;cursor:not-allowed;opacity:1}

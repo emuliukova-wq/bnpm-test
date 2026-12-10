@@ -1,0 +1,318 @@
+/* Success screen: current Figma 533:60273, legacy Market components. */
+.campaign-success{height:100%;display:flex;flex-direction:column;color:var(--market-text-primary);background:var(--market-background-primary);--campaign-background-tertiary:#dee0e5;--campaign-text-elements-950:#28262b;--campaign-button-secondary:rgb(5 2 51 / 10%);--campaign-type-body-l-medium:500 16px/20px var(--market-font-family-body)}
+.campaign-top{flex:none;height:80px}
+.campaign-status{height:24px;display:flex;align-items:center;justify-content:space-between;padding:0 16px}
+.campaign-status>span:last-child{display:flex;gap:2px}
+.campaign-status img{filter:brightness(0)}
+.campaign-appbar{height:56px;display:flex;justify-content:flex-end;align-items:center;padding-right:10px}
+.campaign-appbar button{width:40px;height:40px;padding:6px;background:none}
+.campaign-success-scroll{flex:1;min-height:0;overflow:auto;padding:24px 16px 0;scrollbar-width:none}
+.campaign-success .accept-copy{padding:0;display:flex;flex-direction:column;align-items:center;gap:16px}
+.campaign-success .accept-copy>img{width:40px;height:40px;margin:0}
+body.demo-shell .phone .campaign-success h2{font:var(--market-type-title-m-semibold);margin:0;text-align:center}
+.win-banner{position:relative;display:block;width:100%;height:92px;margin:0;padding:0;border:0;border-radius:16px;overflow:hidden;background:#0c042c;color:#fff;text-align:left;isolation:isolate}
+.win-banner-bg{position:absolute;left:0;top:0;width:328px;height:92px;max-width:none;pointer-events:none}
+.win-banner-row{position:absolute;left:12px;top:14px;width:304px;height:64px;display:flex;align-items:center;gap:16px}
+.win-banner-main{width:272px;height:64px;flex:none;display:flex;align-items:center;gap:12px}
+.win-banner-art{position:relative;width:64px;height:64px;flex:none;overflow:hidden}
+.win-banner-art img{position:absolute;left:-3px;top:0;width:70px;height:70px;max-width:none}
+.win-banner-copy{width:190px;height:60px;flex:none;overflow:hidden;display:flex;flex-direction:column;gap:4px;letter-spacing:0}
+.win-banner-copy b{display:block;position:relative;top:1px;font:600 16px/20px var(--market-font-family-title);color:#fff;white-space:nowrap}
+.win-banner-copy>span{display:block;font:400 13px/18px var(--market-font-family-body);color:#fff;white-space:nowrap}
+.win-banner-chev{display:block;flex:none}
+.campaign-deliveries{margin-top:24px}
+.campaign-delivery{padding-bottom:8px;background:var(--market-background-secondary);border-radius:20px}
+body.demo-shell .phone .campaign-success .campaign-delivery h3{padding:16px 6px 8px 16px;font:var(--market-type-title-s-semibold);margin:0}
+.campaign-delivery-info{display:flex;flex-direction:column;gap:16px;padding:8px 16px}
+.campaign-delivery-address{display:flex;flex-direction:column;gap:4px}
+body.demo-shell .campaign-success .campaign-delivery small{font:var(--market-type-body-s-regular);color:var(--market-text-secondary)}
+body.demo-shell .campaign-success .campaign-delivery p{font:var(--market-type-body-m-semibold);color:var(--market-text-primary)}
+.campaign-delivery-order{display:flex;flex-direction:column;gap:8px}
+body.demo-shell .campaign-success .campaign-delivery-order>b{font:var(--market-type-body-l-semibold)}
+.campaign-product{width:64px;height:64px;position:relative;border-radius:8px;flex:none}
+.campaign-product>img{width:64px;height:64px;object-fit:cover;border-radius:10px}
+.campaign-success-footer{position:relative;left:1px;width:calc(100% - 1px);flex:none;background:var(--market-background-primary)}
+.campaign-success-footer>div:first-child{padding:12px 16px 16px;display:flex;flex-direction:column;gap:12px}
+body.demo-shell .phone .campaign-success-footer #continue,body.demo-shell .phone .campaign-success-footer #to-order{height:48px;min-height:48px;font:var(--campaign-type-body-l-medium);border-radius:12px}
+.campaign-success-footer .primary{background:var(--market-background-brand-primary);color:var(--market-text-on-color-primary)}
+.campaign-success-footer .secondary{background:var(--campaign-button-secondary);color:var(--market-text-primary)}
+.campaign-home{height:24px;display:flex;justify-content:center;align-items:flex-end;padding-bottom:10px}
+.campaign-home:after{content:'';display:block;width:108px;height:4px;background:black;border-radius:2px}
+.campaign-veil{position:absolute;inset:0;z-index:20;background:#0000004d;display:flex;flex-direction:column;justify-content:flex-end}.campaign-veil>section{position:relative;width:100%;min-height:0}.campaign-veil h2:focus{outline:none}.campaign-rules{align-self:flex-start;background:none;padding:0;text-align:left;font:400 12px/16px Inter;color:#8963ff;text-decoration:underline}
+
+/* Reward details: Figma 744:71200. */
+.campaign-winner-overlay{--sheet-outset:32px}
+.campaign-winner-overlay>section{height:100%;display:flex;align-items:flex-end;pointer-events:none}
+.campaign-winner-sheet{position:relative;width:100%;height:395px;flex:none;border-radius:24px 24px 0 0;background:var(--market-background-primary);color:var(--market-text-primary);pointer-events:auto}
+.reward-sheet-layout{position:absolute;left:0;top:-38px;width:100%;height:431px;display:flex;flex-direction:column;justify-content:flex-end}
+.campaign-winner-scroll{height:308px;flex:none;overflow:visible}
+.campaign-winner-body{display:flex;flex-direction:column;align-items:center;padding:19px 16px 0}
+.reward-card-art{position:relative;width:224px;height:130px;flex:none;margin-bottom:15px}
+.wsa-bg{position:absolute;left:-60px;top:-60px;width:344px;height:250px;max-width:none;pointer-events:none}
+.wsa-wallet{position:absolute;left:35px;top:-26px;width:154px;height:154px;max-width:none;pointer-events:none}
+.reward-sheet-copy{display:flex;flex-direction:column;align-items:flex-start;width:328px;max-width:100%;gap:8px;text-align:center}
+body.demo-shell .phone .campaign-winner-sheet #winner-sheet-title{width:320px;max-width:100%;height:80px;margin:0;padding:0;font:var(--market-type-headline-l-semibold);color:var(--market-text-primary);letter-spacing:0}
+body.demo-shell .reward-sheet-description{width:320px;max-width:100%;height:40px;margin:0;font:var(--market-type-body-l-regular);color:var(--market-text-secondary)}
+body.demo-shell .phone .campaign-winner-sheet #winner-sheet-title{position:relative;top:1px}
+.reward-sheet-spacer{height:16px;flex:none}
+.reward-sheet-layout>footer{flex:none;height:103px;padding:20px 20px 0;background:var(--market-background-primary)}
+.reward-sheet-layout>footer>.primary{width:100%;margin:0}
+.campaign-close{position:absolute;right:8px;top:12px;width:40px;height:40px;display:grid;place-items:center;padding:8px;background:none}
+.campaign-grabber{position:absolute;width:44px;height:4px;background:white;border-radius:2px;left:calc(50% - 22px);top:-12px}
+
+/* Winning-order cancellation: Figma745:72668. */
+.cancel-order-sheet{position:relative;background:transparent;height:308px;color:var(--market-text-primary)}
+.cancel-order-body{position:relative;height:264px;padding-top:24px;border-radius:24px 24px 0 0;overflow:hidden;background:var(--market-background-primary)}
+.cancel-order-copy{display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding:0 16px;text-align:left}
+body.demo-shell .phone .cancel-order-body #cancel-order-title{width:288px;height:24px;margin:0;font:var(--market-type-title-m-semibold);color:var(--market-text-primary);text-align:left}
+body.demo-shell .cancel-order-body .cancel-order-description{width:328px;height:60px;margin:0;font:var(--market-type-body-m-regular-long);color:var(--market-text-primary);text-align:left}
+.cancel-order-body>footer{padding:16px;display:flex;flex-direction:column;gap:12px;background:var(--market-background-primary)}
+body.demo-shell .phone .cancel-order-body>footer>button{height:48px;min-height:48px;margin:0;font:var(--market-type-body-l-semibold)}
+.cancel-order-body #confirm-cancel-order{background:rgb(5 2 51 / 10%);color:var(--market-text-primary)}
+.cancel-order-close{position:absolute;right:8px;top:16px;width:40px;height:40px;padding:8px;background:none}
+.cancel-order-grabber{position:absolute;left:calc(50% - 14.5px);top:-12px;width:44px;height:4px;border-radius:1000px;background:var(--market-background-primary)}
+.cancel-system-nav{height:44px;display:flex;justify-content:space-between;align-items:center;padding:12px 72px;background:var(--market-background-primary)}
+.cancel-system-nav img{display:block;filter:brightness(0)}
+.cancel-order-overlay>section{max-height:calc(100% - 32px)}
+
+.rules-boundary{position:relative;padding-top:48px}.phone #rules-boundary-title,.phone #pay-uzum-title{font:600 32px/40px TTUzum;margin:0}
+
+.campaign-listing-overlay{background:var(--market-background-overlay)}
+.campaign-listing-overlay>section{height:100%;display:flex;align-items:flex-end}
+.campaign-listing-overlay .campaign-listing-sheet{position:relative;display:flex;flex-direction:column;width:100%;height:566px;max-height:calc(100% - 24px);background:var(--market-background-primary);border-radius:24px 24px 0 0;color:var(--market-text-primary);font-family:var(--market-font-family-body)}
+.campaign-listing-scroll{flex:1;min-height:0;overflow:auto;scrollbar-width:none;padding:19px 20px 0}
+.campaign-listing-art{position:relative;flex:none;width:224px;height:180px;margin:0 auto 15px;background:radial-gradient(ellipse at 50% 50%,var(--market-background-brand-subtle),transparent 70%);pointer-events:none}
+.campaign-listing-art .listing-scratch-card{position:absolute;left:42px;top:0;width:112px;height:174px;object-fit:cover;border-radius:16px;box-shadow:0 8px 16px color-mix(in srgb,var(--market-text-primary) 9%,transparent)}
+.campaign-listing-art .listing-art-coin{position:absolute;left:122px;top:69px;width:94px;height:94px;object-fit:contain;filter:drop-shadow(0 5px 6px color-mix(in srgb,var(--market-text-primary) 10%,transparent))}
+.campaign-listing-copy{text-align:center}
+.phone .campaign-listing-copy h2{margin:0;font:var(--market-font-weight-title-semibold) 30px/33px var(--market-font-family-title);letter-spacing:0;color:var(--market-text-primary)}
+.campaign-listing-copy .listing-participation{margin:0;color:var(--market-text-secondary);font:var(--market-font-weight-body-regular) var(--market-font-size-body-l)/var(--market-font-line-height-body-l) var(--market-font-family-body)}
+.listing-result{padding:16px 10px;margin:24px 0 0;background:var(--market-background-brand-subtle);border-radius:16px;text-align:left}
+.listing-result b{display:block;font:var(--market-font-weight-body-semibold) var(--market-font-size-body-l)/var(--market-font-line-height-body-l) var(--market-font-family-body)}
+.listing-result p{margin:5px 0 0;color:var(--market-text-secondary);font:var(--market-font-weight-body-regular) var(--market-font-size-body-m)/var(--market-font-line-height-body-m) var(--market-font-family-body)}
+.campaign-listing-copy .campaign-rules{display:block;margin:20px auto 0}
+.campaign-listing-sheet>footer{flex:none;padding:20px 20px 0;background:var(--market-background-primary)}
+
+.listing-system-close{position:absolute;right:2px;top:2px;z-index:2}
+
+.listing-system-nav{height:35px;min-height:35px;flex:none;display:flex;justify-content:center;align-items:flex-end;padding-bottom:8px}
+.listing-system-nav span{display:block;width:134px;height:5px;border-radius:3px;background:var(--market-text-primary)}
+
+/* Checkout sheet from Figma 745:72934. */
+body.demo-shell .campaign-checkout-overlay .campaign-listing-sheet{height:551px}
+.campaign-checkout-overlay .campaign-listing-scroll{padding-inline:16px}
+.campaign-checkout-overlay .campaign-listing-art{background:none}
+.campaign-checkout-overlay .listing-scratch-card{box-shadow:none}
+.campaign-checkout-overlay .listing-art-coin{filter:none}
+.campaign-checkout-overlay .campaign-listing-copy h2{width:312px;max-width:100%;margin-inline:auto}
+.campaign-checkout-overlay .listing-result{margin-top:16px;padding:0;background:none;border-radius:0;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
+body.demo-shell .campaign-checkout-overlay .listing-result p{margin:0;width:328px;max-width:100%;white-space:pre-wrap;font:var(--market-type-body-l-regular);color:var(--market-text-secondary)}
+.campaign-checkout-overlay .listing-system-close{right:0;top:8px}
+
+/* Listing sheet from Figma 745:73185; checkout keeps its selected layout. */
+.campaign-listing-overlay:not(.campaign-checkout-overlay) .campaign-listing-sheet{height:551px}
+.campaign-listing-overlay:not(.campaign-checkout-overlay) .campaign-listing-scroll{padding-inline:16px}
+.campaign-listing-overlay:not(.campaign-checkout-overlay) .campaign-listing-art{background:none}
+.campaign-listing-overlay:not(.campaign-checkout-overlay) .listing-scratch-card{box-shadow:none}
+.campaign-listing-overlay:not(.campaign-checkout-overlay) .listing-art-coin{filter:none}
+.campaign-listing-overlay:not(.campaign-checkout-overlay) .campaign-listing-copy h2{width:312px;max-width:100%;margin-inline:auto}
+.listing-card-condition{margin-top:8px;display:flex;justify-content:center}
+body.demo-shell .listing-card-condition p{margin:0;height:34px;padding:0 16px;border-radius:999px;background:#f0e8ff;display:flex;align-items:center;font:600 15px/20px Inter,system-ui,sans-serif;color:#7f4dff}
+.campaign-listing-overlay:not(.campaign-checkout-overlay) .listing-result{margin-top:16px;padding:0;background:none;border-radius:0;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
+.campaign-listing-overlay:not(.campaign-checkout-overlay) .listing-result>*{width:300px;max-width:100%}
+body.demo-shell .campaign-listing-overlay:not(.campaign-checkout-overlay) .listing-result p{margin:0;white-space:pre-wrap;font:500 16px/22px Inter,system-ui,sans-serif;color:var(--market-text-primary)}
+.campaign-listing-overlay:not(.campaign-checkout-overlay) .listing-result .listing-result-positive{width:320px}
+.campaign-listing-overlay:not(.campaign-checkout-overlay) .listing-system-close{right:0;top:8px}
+
+.cancel-win{height:auto}
+.cancel-order-sheet.cancel-win{height:auto}
+.cancel-win .cancel-order-body{height:auto;padding-bottom:0}
+.cancel-win .cancel-order-copy{gap:12px}
+body.demo-shell .phone .cancel-win .cancel-order-body #cancel-order-title,body.demo-shell .phone .cancel-win .cancel-order-body #cancel-reasons-title,body.demo-shell .phone .cancel-win .cancel-order-body #cancel-done-title{width:auto;height:auto;margin:0;font:var(--market-type-title-m-semibold);letter-spacing:0;color:var(--market-text-primary);padding-right:40px}
+body.demo-shell .cancel-win .cancel-order-body .cancel-order-description{width:auto;height:auto}
+.cancel-win .cancel-order-body>footer>button#confirm-cancel-order,.cancel-win .cancel-order-body>footer>button.secondary{background:rgb(5 2 51 / 10%);color:var(--market-text-primary)}
+.cancel-reasons{padding:8px 16px 0}
+.cancel-reason{display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;background:none;border:0;border-bottom:1px solid rgb(5 2 51 / 8%);font:var(--market-type-body-l-regular,inherit);color:var(--market-text-primary);text-align:left}
+.cancel-reason:last-child{border-bottom:0}
+.cancel-reason i{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid rgb(108 0 255 / 25%);box-sizing:border-box}
+.cancel-reason[aria-checked=true] i{border:6px solid #1b1b1f;background:#fff}
+.cancel-reason-text{display:block;box-sizing:border-box;width:calc(100% - 32px);height:104px;margin:8px 16px 0;padding:12px 16px;border:0;border-radius:12px;background:rgb(5 2 51 / 5%);font:var(--market-type-body-m-regular-long,inherit);resize:none}
+/* Шторка выигрыша: градиент со скретч-карты и матовая галочка вместо карты Uzum */
+.reward-card-frame{overflow:visible;top:-24px}
+.reward-card-frame .fc{position:relative;width:240px;height:190px}
+.fc-blob{position:absolute;left:20px;top:14px;width:200px;height:162px;border-radius:50%;background:radial-gradient(closest-side at 66% 34%,rgba(120,226,238,.95),rgba(120,226,238,0) 100%),radial-gradient(closest-side at 30% 66%,rgba(240,160,230,.80),rgba(240,160,230,0) 100%),radial-gradient(closest-side at 28% 34%,rgba(170,150,255,.85),rgba(170,150,255,0) 100%),radial-gradient(closest-side at 72% 70%,rgba(190,230,240,.7),rgba(190,230,240,0) 100%);filter:blur(14px);opacity:.95}
+.fc-grain{position:absolute;inset:16px 24px 20px;border-radius:50%;background:url(../assets/recipient-763-78701/f922e.png) center/160px;mix-blend-mode:soft-light;opacity:.55;-webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent 100%);mask-image:radial-gradient(closest-side,#000 55%,transparent 100%)}
+.fc-check{overflow:visible;position:absolute;left:54px;top:48px}
+.fc-sp{position:absolute;width:14px;height:14px;background:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTEyIDBjLjYgNi42IDQuOCAxMC44IDEyIDEyLTcuMiAxLjItMTEuNCA1LjQtMTIgMTItLjYtNi42LTQuOC0xMC44LTEyLTEyQzcuMiAxMC44IDExLjQgNi42IDEyIDBaIiBmaWxsPSIjZmZmIi8+PC9zdmc+") center/contain no-repeat;filter:drop-shadow(0 0 4px rgba(190,215,255,.95))}
+.fc-sp-s{width:9px;height:9px;opacity:.8}.fc-sp-xs{width:7px;height:7px;opacity:.7}
+/* лёгкий блик: один проход раз в 5 секунд, только transform/opacity */
+.fc-check{animation:fc-pop .5s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes fc-pop{from{transform:scale(.82);opacity:0}to{transform:none;opacity:1}}
+.fc-sp{animation:fc-tw 3.2s ease-in-out infinite}.fc-sp-s{animation-delay:-1s}.fc-sp-xs{animation-delay:-2s}
+@keyframes fc-tw{0%,100%{transform:scale(.7);opacity:.55}50%{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.fc-check,.fc-sp{animation:none}}
+.campaign-winner-sheet .winner-close{position:absolute;right:8px;top:8px;z-index:5;pointer-events:auto}
+/* Шторка-инфо: заморозка + карта */
+.campaign-listing-art{overflow:visible}
+.campaign-listing-art .info-fc{position:absolute;left:-8px;top:-6px;width:240px;height:190px}
+.campaign-listing-overlay .campaign-listing-art .listing-scratch-card{left:54px;top:0;width:104px;height:auto;border-radius:14px;object-fit:contain;transform:rotate(-4deg);filter:drop-shadow(0 12px 16px rgba(84,48,190,.22));box-shadow:none}
+.campaign-listing-overlay .campaign-listing-art .listing-art-coin{left:120px;top:64px;width:88px;height:88px}
+/* Тёмные шторки «Шанс вернуть 100%» — 1:1 с Figma 745:72934 / 745:73185 / 1188:20170 (координаты от верха шторки) */
+.campaign-listing-overlay>section{height:100%;display:flex;align-items:flex-end}
+.cd-sheet{position:relative;width:100%;color:#fff;font-family:Inter,system-ui,sans-serif;overflow:visible}
+.cd-bg{position:absolute;left:0;right:0;top:96px;bottom:0;border-radius:32px 32px 0 0;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse 85% 42% at 50% 4%,rgba(128,78,255,.7),rgba(128,78,255,0) 72%),radial-gradient(ellipse 70% 34% at 50% 50%,rgba(104,56,240,.42),rgba(104,56,240,0) 72%),radial-gradient(ellipse 90% 30% at 50% 104%,rgba(190,110,255,.22),rgba(190,110,255,0) 70%),linear-gradient(#170845,#0c042c 50%,#06021b)}
+.cd-aur{position:absolute;left:0;right:0;top:96px;bottom:0;overflow:hidden;border-radius:32px 32px 0 0;pointer-events:none;z-index:6}
+.cd-au{position:absolute;border-radius:50%}
+.cd-au-p{left:149px;top:-7px;width:455px;height:455px;background:radial-gradient(closest-side,rgba(240,160,230,.75),rgba(240,160,230,.58) 18%,rgba(240,160,230,.38) 38%,rgba(240,160,230,.18) 58%,rgba(240,160,230,.05) 80%,rgba(240,160,230,0))}
+.cd-au-c{left:-240px;top:-16px;width:420px;height:420px;background:radial-gradient(closest-side,rgba(120,226,238,.8),rgba(120,226,238,.62) 18%,rgba(120,226,238,.4) 38%,rgba(120,226,238,.19) 58%,rgba(120,226,238,.06) 80%,rgba(120,226,238,0))}
+.cd-art{position:absolute;left:68px;top:19px;width:224px;height:180px;pointer-events:none}
+.cd-fr{position:absolute;border-radius:50%;filter:blur(5px)}
+.cd-fr-c{left:76px;top:8px;width:136px;height:110px;background:radial-gradient(closest-side,rgba(120,226,238,.95),rgba(120,226,238,0))}
+.cd-sheet.cd-b .cd-fr-c{left:71px;top:19px}
+.cd-fr-p{left:12px;top:60px;width:120px;height:110px;background:radial-gradient(closest-side,rgba(240,160,230,.8),rgba(240,160,230,0))}
+.cd-fr-v{left:12px;top:8px;width:112px;height:110px;background:radial-gradient(closest-side,rgba(170,150,255,.85),rgba(170,150,255,0))}
+.cd-fr-l{left:100px;top:72.9px;width:112px;height:97px;background:radial-gradient(closest-side,rgba(190,230,240,.7),rgba(190,230,240,0))}
+.cd-card{position:absolute;left:48.476px;top:3.825px;width:104px;height:162px;transform-origin:0 0;transform:matrix(.99756,-.06976,.06976,.99756,0,0);border-radius:14px;object-fit:cover;object-position:50% 50%;box-shadow:0 12px 16px rgba(84,48,190,.22);display:block}
+.cd-coin{position:absolute;left:120px;top:64px;width:88px;height:88px;object-fit:contain;display:block}
+.cd-art .fc-sp{filter:drop-shadow(0 0 4px rgba(190,215,255,.95))}
+.cd-sp1{left:170px;top:24px;width:14px;height:14px}.cd-sp2{left:38px;top:130px}.cd-sp3{left:190px;top:116px}
+.phone .cd-sheet .cd-h{position:absolute;left:24px;width:312px;top:214px;margin:0;text-align:center;color:#fff;font:700 32px/36px TTUzum,Inter,sans-serif;letter-spacing:-1px}
+.phone .cd-sheet.cd-a .cd-h{font-weight:600;line-height:40px;letter-spacing:0}
+.phone .cd-sheet .cd-sub{position:absolute;left:0;right:0;top:302px;text-align:center;font:600 22px/18px TTUzum,Inter,sans-serif;color:#fff}
+.phone .cd-sheet .cd-tag{position:absolute;left:70px;top:294px;width:220px;height:34px;border-radius:999px;background:#f0e8ff;color:#7f4dff;display:flex;align-items:center;justify-content:center;font:600 15px/20px Inter,system-ui,sans-serif;white-space:nowrap}
+.phone .cd-sheet .cd-copy{position:absolute;left:13.7px;width:332.6px;text-align:center;color:#fff}
+.phone .cd-sheet .cd-copy b{display:block;font:700 16px/22px Inter,system-ui,sans-serif}
+.phone .cd-sheet .cd-copy span{display:block;font:400 16px/19px Inter,system-ui,sans-serif}
+.phone .cd-sheet.cd-a .cd-copy{top:336px}.phone .cd-sheet.cd-b .cd-copy{top:344px}
+.phone .cd-sheet .cd-steps{position:absolute;left:49px;top:310px;margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
+.phone .cd-sheet .cd-steps li{display:flex;gap:12px;align-items:flex-start}
+.phone .cd-sheet .cd-steps i{flex:none;width:28px;height:28px;border-radius:14px;background:#7f4dff;display:grid;place-items:center;font:600 14px/17px Inter,system-ui,sans-serif;font-style:normal;color:#fff}
+.phone .cd-sheet .cd-steps b{font:500 16px/22px Inter,system-ui,sans-serif;padding-top:3px;display:block;color:#fff}
+.phone .cd-sheet .cd-steps small{display:block;margin-top:2px;font:400 14px/18px Inter,system-ui,sans-serif;color:rgba(255,255,255,.7)}
+.phone .cd-sheet .cd-link{position:absolute;left:50%;transform:translateX(-50%);height:20px;padding:1px 0 0;border:0;background:none;color:#c9b6ff;font:400 14px/18px Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap;text-decoration:none}
+.phone .cd-sheet .cd-link::after{content:"";position:absolute;left:0;right:0;top:18px;height:1px;background:currentColor}
+.phone .cd-sheet.cd-b .cd-link{color:#7f4dff}
+.phone .cd-sheet.cd-a .cd-link{top:397px}.phone .cd-sheet.cd-b .cd-link{top:405px}.phone .cd-sheet.cd-c .cd-link{top:477px}
+.phone .cd-sheet .cd-btn{position:absolute;left:20px;width:320px;height:48px;border:0;border-radius:12px;background:#fff;color:#1f2026;font:600 16px/20px Inter,system-ui,sans-serif;cursor:pointer;z-index:2}
+.phone .cd-sheet.cd-a .cd-btn{top:468px}.phone .cd-sheet.cd-b .cd-btn{top:458px}.phone .cd-sheet.cd-c .cd-btn{top:541px}
+.phone .cd-sheet .cd-btn:focus-visible,.cd-link:focus-visible,.cd-close:focus-visible{outline:2px solid #bda8ff;outline-offset:2px}
+.phone .cd-sheet .cd-close{position:absolute;left:304px;top:112px;width:40px;height:40px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:rgba(255,255,255,.3);z-index:7}
+.phone .cd-sheet .cd-close svg{display:block;width:20px;height:20px}
+.phone .cd-sheet .cd-nav{position:absolute;left:0;right:0;bottom:8px;height:5px;display:flex;justify-content:center;z-index:7;pointer-events:none}
+.phone .cd-sheet .cd-nav span{display:block;width:134px;height:5px;border-radius:3px;background:#f2f4f7}
+
+.phone .cd-sheet .cd-h,.phone .cd-sheet .cd-sub,.phone .cd-sheet .cd-copy,.phone .cd-sheet .cd-steps b,.phone .cd-sheet .cd-steps i{color:#fff!important}
+.phone .cd-sheet .cd-h{font-family:TTUzum,Inter,sans-serif!important;font-size:32px!important;font-weight:700!important;line-height:36px!important;letter-spacing:-1px!important}
+.phone .cd-sheet.cd-a .cd-h{font-weight:600!important;line-height:40px!important;letter-spacing:0!important}
+.phone .cd-sheet .cd-btn{font:600 16px/20px Inter,system-ui,sans-serif!important;color:#1f2026!important;letter-spacing:0!important}
+.phone .cd-sheet .cd-steps b{font:500 16px/22px Inter,system-ui,sans-serif!important}
+.phone .cd-sheet .cd-close svg,.phone .cd-sheet .cd-close svg path{visibility:visible!important;opacity:1!important;stroke:#fff!important}
+.phone .cd-sheet .cd-link{font:400 14px/18px Inter,system-ui,sans-serif!important}
+.phone .cd-sheet.cd-b .cd-link{color:#7f4dff!important}.phone .cd-sheet.cd-a .cd-link,.phone .cd-sheet.cd-c .cd-link{color:#c9b6ff!important}
+
+.phone .cd-sheet .cd-close::before,.phone .cd-sheet .cd-close::after{content:none!important;display:none!important}
+
+/* «100%» на скретч-карте приветственной шторки (Figma 932:36396): вектор 93×24, по центру карты */
+.phone .campaign-welcome-sheet.wl-has-card .wl-reveal span{left:0;top:52.5px;font-size:33px}
+
+/* Шторки А / Б / «Карты нет»: один в один с Фигмой (745:72934, 745:73185, 1188:20170); шрифты ДС, ссылка над кнопкой 24/24, новая карта */
+.phone .cd-sheet .cd-art{left:68px;top:19px;width:224px;height:180px;transform:none}
+.phone .cd-sheet .cd-card{width:104px;height:162px;left:48.476px;top:3.825px;border-radius:14px;box-shadow:0 12px 16px rgba(84,48,190,.22)}
+.phone .cd-sheet .cd-coin{left:120px;top:64px}
+.phone .cd-sheet.cd-b .cd-card,.phone .cd-sheet.cd-c .cd-card{width:110px;left:42.927px;top:4.213px}
+.phone .cd-sheet.cd-b .cd-coin,.phone .cd-sheet.cd-c .cd-coin{left:124px;top:63px}
+.phone .cd-sheet .cd-fr-c{left:76px;top:8px;width:136px;height:110px}
+.phone .cd-sheet .cd-fr-v{left:12px;top:8px;width:112px;height:110px}
+.phone .cd-sheet.cd-b .cd-fr-c,.phone .cd-sheet.cd-c .cd-fr-c{left:71px;top:29px;height:120px}
+.phone .cd-sheet.cd-b .cd-fr-v,.phone .cd-sheet.cd-c .cd-fr-v{left:15px;top:9px}
+.cd-sp4{display:none;left:23px;top:81px;width:11.1px!important;height:11.1px!important;opacity:.8;rotate:-16.14deg}
+.cd-sheet.cd-b .cd-sp4,.cd-sheet.cd-c .cd-sp4{display:block}
+.phone .cd-sheet.cd-a .cd-bg,.phone .cd-sheet.cd-a .cd-aur{top:96px}
+.phone .cd-sheet.cd-b .cd-bg,.phone .cd-sheet.cd-b .cd-aur,.phone .cd-sheet.cd-c .cd-bg,.phone .cd-sheet.cd-c .cd-aur{top:68px}
+.phone .cd-sheet.cd-b .cd-au-p{top:21px}.phone .cd-sheet.cd-b .cd-au-c{top:12px}
+.phone .cd-sheet.cd-a .cd-close{top:112px}.phone .cd-sheet.cd-b .cd-close{top:83px}.phone .cd-sheet.cd-c .cd-close{top:84px}
+.phone .cd-sheet.cd-a .cd-h,.phone .cd-sheet.cd-b .cd-h,.phone .cd-sheet.cd-c .cd-h{top:215px!important;font:600 32px/40px TTUzum,Arial,sans-serif!important;letter-spacing:0!important}
+.phone .cd-sheet.cd-a .cd-sub{top:315px;font:600 22px/28px TTUzum,Arial,sans-serif;height:28px}
+.phone .cd-sheet.cd-b .cd-tag{left:64.5px;top:302px;width:231px;height:32px;padding:7px 16px;gap:8px;box-sizing:border-box;font:600 14px/18px Inter,Arial,sans-serif}
+.phone .cd-sheet .cd-tag-card{flex:none;display:block;width:16px;height:16px}
+.phone .cd-sheet.cd-a .cd-copy{top:354px}.phone .cd-sheet.cd-b .cd-copy{top:358px}
+.phone .cd-sheet .cd-copy b{font:600 16px/22px Inter,Arial,sans-serif;padding-left:4.5px}
+.phone .cd-sheet .cd-copy span{font:400 16px/22px Inter,Arial,sans-serif}
+.phone .cd-sheet.cd-a .cd-link{top:422px!important}.phone .cd-sheet.cd-b .cd-link{top:426px!important}.phone .cd-sheet.cd-c .cd-link{top:555px!important}
+.phone .cd-sheet.cd-a .cd-link,.phone .cd-sheet.cd-b .cd-link,.phone .cd-sheet.cd-c .cd-link{color:#fff!important}
+.phone .cd-sheet.cd-a .cd-btn{top:466px!important}.phone .cd-sheet.cd-b .cd-btn{top:470px!important}.phone .cd-sheet.cd-c .cd-btn{top:599px!important}
+.phone .cd-sheet.cd-c .cd-steps{left:20px;top:326px;width:320px;box-sizing:border-box;padding:24px;gap:16px;background:rgba(255,255,255,.08);border-radius:16px}
+.phone .cd-sheet.cd-c .cd-steps b{font:400 16px/22px Inter,Arial,sans-serif!important}
+.phone .cd-sheet.cd-c .cd-steps i{background:rgba(255,255,255,.8);color:#7f4dff!important;font:600 14px/18px Inter,Arial,sans-serif!important}
+.phone .cd-sheet.cd-c .cd-steps small{font:400 14px/18px Inter,Arial,sans-serif!important;margin-top:4px;color:rgba(255,255,255,.7)}
+
+/* Шторка входа = шторка «карта есть» (745:73185) без ссылки: контент короче на 44 (ссылка 20 + отступы 24), кнопка сразу за текстом */
+.phone .cd-sheet.cd-b.cd-nolink .cd-btn{top:426px!important}
+/* карта в иллюстрации шторок — билет до стирания, как после оплаты */
+.phone .cd-sheet .cd-card.cd-tix,.phone .cd-sheet.cd-b .cd-card.cd-tix,.phone .cd-sheet.cd-c .cd-card.cd-tix{width:106px;height:163px;left:44px;top:4px;border-radius:0;object-fit:contain;box-shadow:none;filter:drop-shadow(0 12px 16px rgba(30,10,90,.35))}
+
+/* монета в шторке: тот же фиолетовый отсвет, что на баннерах */
+.phone .cd-sheet .cd-coin{width:88px;height:88px;background:url('../assets/onboarding-final/coin.png') center/contain no-repeat}
+.phone .cd-sheet .cd-coin::after{content:'';position:absolute;inset:0;background:radial-gradient(95% 75% at 60% 95%,rgba(140,95,255,1),rgba(140,95,255,0) 65%),radial-gradient(60% 40% at 20% 10%,rgba(200,170,255,.7),rgba(200,170,255,0) 70%);mix-blend-mode:soft-light;-webkit-mask:url('../assets/onboarding-final/coin.png') center/contain no-repeat;mask:url('../assets/onboarding-final/coin.png') center/contain no-repeat;pointer-events:none}
+.phone .cd-sheet .cd-coin::before{content:'';position:absolute;inset:0;background:linear-gradient(200deg,rgba(150,110,255,0) 40%,rgba(120,80,240,.28) 100%);mix-blend-mode:color;-webkit-mask:url('../assets/onboarding-final/coin.png') center/contain no-repeat;mask:url('../assets/onboarding-final/coin.png') center/contain no-repeat;pointer-events:none}
+
+/* одна монета во всём макете: золото с мягким фиолетовым рефлексом запечено в coin-uzum.png */
+.phone .cd-sheet .cd-coin{background-image:url('../assets/coin-uzum.png?v=1')}
+.phone .cd-sheet .cd-coin::before,.phone .cd-sheet .cd-coin::after{content:none}
+
+/* баннер «Начислим» на экране «Заказ оформлен»: та же серия, что баннеры на главной и в подборке — тот же фон, выигрышный билет, монета, шиммер */
+.win-banner.scratch-cashback-banner{background:#0c042c}
+.win-banner .wb-bg{position:absolute;left:0;top:-9px;width:328px;height:110px;pointer-events:none}
+.win-banner .wb-bg svg{display:block}
+.win-banner .wb-bg ellipse:last-of-type{opacity:.3}
+.win-banner .wb-copy{position:absolute;left:16px;top:16px;width:auto;height:auto}
+.win-banner .wb-ticket{position:absolute;left:222px;top:14px;width:60px;height:73.6px;transform-origin:0 0;transform:rotate(-4deg);background:url('../assets/win-ticket-mini.png?v=1') 0 0/100% 100% no-repeat;filter:drop-shadow(0 6px 9px rgba(30,10,90,.4))}
+.win-banner .wb-ticket b{position:absolute;left:0;top:34%;width:84%;text-align:center;font:700 16px/1 TTUzum,Arial,sans-serif;letter-spacing:-.02em;background:linear-gradient(100deg,#e0f8fa,#def0f8 48%,#eee6f7);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.win-banner .wb-shim{position:absolute;left:215px;top:-1.5px;width:150px;height:135px;background:0 0/100% 100% no-repeat;mix-blend-mode:screen;pointer-events:none}
+.win-banner .wb-coin{position:absolute;left:270px;top:46px;width:42px;height:42px;background:url('../assets/coin-uzum.png?v=1') center/contain no-repeat}
+.win-banner .wb-star{position:absolute;filter:drop-shadow(0 0 2px rgba(190,215,255,.9))}
+
+/* шторка выигрыша из «Моих заказов»: тот же билет, что в шторке «Шанс выиграть», с «100%» вместо «?» */
+.phone .cd-sheet .cd-card.cd-tix.cd-tix-win{background:url('../assets/tix-coat-noq.png?v=1') center/contain no-repeat}
+.phone .cd-sheet .cd-tix-win b{position:absolute;left:0;top:70px;width:83%;text-align:center;font:700 23px/1 TTUzum,Arial,sans-serif;letter-spacing:-.02em;background:linear-gradient(100deg,#e0f8fa,#def0f8 48%,#eee6f7);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.phone .cd-sheet.cd-win .cd-p{position:absolute;left:24px;right:24px;top:307px;margin:0;text-align:center;font:400 14px/20px var(--market-font-family-body);color:rgba(236,232,255,.82);text-wrap:balance}
+.phone .cd-sheet.cd-b.cd-nolink.cd-win .cd-btn{top:379px!important}
+
+/* баннер «Начислим»: билет с заметным вырезом и перфорацией (как на баннерах главной и подборки); «100%» в SVG — градиентный текст не пропадает в Safari под тенью */
+.win-banner .wb-ticket{background:none!important}
+.win-banner .wb-ticket::before{content:'';position:absolute;inset:0;background:url('../assets/win-ticket-mini.png?v=1') 0 0/100% 100% no-repeat;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 73.6' preserveAspectRatio='none'%3E%3Cpath d='M0 0H46.794A1.2 1.2 0 0 1 47.933 0.821A2.6 2.6 0 0 0 52.867 0.821A1.2 1.2 0 0 1 54.006 0H60V73.6H54.006A1.2 1.2 0 0 1 52.867 72.779A2.6 2.6 0 0 0 47.933 72.779A1.2 1.2 0 0 1 46.794 73.6H0Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 73.6' preserveAspectRatio='none'%3E%3Cpath d='M0 0H46.794A1.2 1.2 0 0 1 47.933 0.821A2.6 2.6 0 0 0 52.867 0.821A1.2 1.2 0 0 1 54.006 0H60V73.6H54.006A1.2 1.2 0 0 1 52.867 72.779A2.6 2.6 0 0 0 47.933 72.779A1.2 1.2 0 0 1 46.794 73.6H0Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+.win-banner .wb-ticket::after{content:'';position:absolute;left:calc(84% - 1.5px);width:3px;top:5px;bottom:5px;background:radial-gradient(circle at 1.5px 1.20px,rgba(30,10,85,0.6) 0.5px,rgba(30,10,85,0) 0.85px) 0 0/3px 2.4px repeat-y,radial-gradient(circle at 1.5px 1.65px,rgba(255,255,255,0.7) 0.5px,rgba(255,255,255,0) 0.85px) 0 0/3px 2.4px repeat-y;pointer-events:none}
+.win-banner[data-v="b"] .wb-ticket::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 73.6' preserveAspectRatio='none'%3E%3Cpath d='M0 0H45.988A1.3 1.3 0 0 1 47.235 0.933A3.3 3.3 0 0 0 53.565 0.933A1.3 1.3 0 0 1 54.812 0H60V73.6H54.812A1.3 1.3 0 0 1 53.565 72.667A3.3 3.3 0 0 0 47.235 72.667A1.3 1.3 0 0 1 45.988 73.6H0Z'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 73.6' preserveAspectRatio='none'%3E%3Cpath d='M0 0H45.988A1.3 1.3 0 0 1 47.235 0.933A3.3 3.3 0 0 0 53.565 0.933A1.3 1.3 0 0 1 54.812 0H60V73.6H54.812A1.3 1.3 0 0 1 53.565 72.667A3.3 3.3 0 0 0 47.235 72.667A1.3 1.3 0 0 1 45.988 73.6H0Z'/%3E%3C/svg%3E")}
+.win-banner[data-v="b"] .wb-ticket::after{background:radial-gradient(circle at 1.5px 1.40px,rgba(30,10,85,0.72) 0.62px,rgba(30,10,85,0) 0.97px) 0 0/3px 2.8px repeat-y,radial-gradient(circle at 1.5px 1.85px,rgba(255,255,255,0.85) 0.62px,rgba(255,255,255,0) 0.97px) 0 0/3px 2.8px repeat-y}
+.win-banner .wb-ticket b{display:none}
+.win-banner .wb-100{position:absolute;left:0;top:19px;width:84%;height:22px;overflow:visible;z-index:1}
+/* шторка выигрыша: «100%» тоже в SVG */
+.phone .cd-sheet .cd-tix-win b{display:none}
+.phone .cd-sheet .cd-tix-win .wb-100{position:absolute;left:0;top:67px;width:83%;height:30px;overflow:visible}
+
+/* широкая карта в шторках и на баннере «Заказ оформлен» (утверждено 10.12): та же карта, что на экране стирания, шире; баннеры главной и подборки, стирание, выигрыш и проигрыш не меняются */
+.phone .cd-sheet .cd-card.cd-tix{left:17px!important;width:133px!important;height:163px!important;object-fit:fill!important}
+.phone .cd-sheet .cd-card.cd-tix.cd-tix-win{background:url('../assets/tix-coat-wide.png?v=1') 0 0/100% 100% no-repeat!important}
+.phone .cd-sheet .cd-tix-win .wb-100{position:absolute;left:0;top:56px;width:86%;height:52px;overflow:visible}
+.win-banner .wb-ticket::before{background-image:url('../assets/tix-coat-wide.png?v=1')!important;-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 73.6' preserveAspectRatio='none'%3E%3Cpath d='M0 0H47.196A1.3 1.3 0 0 1 48.443 0.933A3.3 3.3 0 0 0 54.774 0.933A1.3 1.3 0 0 1 56.021 0H60V73.6H56.021A1.3 1.3 0 0 1 54.774 72.667A3.3 3.3 0 0 0 48.443 72.667A1.3 1.3 0 0 1 47.196 73.6H0Z'/%3E%3C/svg%3E")!important;mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 73.6' preserveAspectRatio='none'%3E%3Cpath d='M0 0H47.196A1.3 1.3 0 0 1 48.443 0.933A3.3 3.3 0 0 0 54.774 0.933A1.3 1.3 0 0 1 56.021 0H60V73.6H56.021A1.3 1.3 0 0 1 54.774 72.667A3.3 3.3 0 0 0 48.443 72.667A1.3 1.3 0 0 1 47.196 73.6H0Z'/%3E%3C/svg%3E")!important}
+.win-banner .wb-ticket::after{left:calc(86% - 1.5px)!important}
+
+/* карта в шторках и на баннере «Заказ оформлен» чуть уже (вариант 1, 10.12): 124×163 в шторках, 56×73.6 на баннере */
+.phone .cd-sheet .cd-card.cd-tix{left:26px!important;width:124px!important}
+.phone .cd-sheet .cd-card.cd-tix.cd-tix-win{background-image:url('../assets/tix-coat-wide.png?v=2')!important}
+.phone .cd-sheet .cd-tix-win .wb-100{width:85.0%!important}
+.win-banner .wb-ticket{left:226px!important;width:56px!important}
+.win-banner .wb-ticket::before{background-image:url('../assets/tix-coat-wide.png?v=2')!important;-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 73.6' preserveAspectRatio='none'%3E%3Cpath d='M0 0H43.166A1.3 1.3 0 0 1 44.413 0.933A3.3 3.3 0 0 0 50.744 0.933A1.3 1.3 0 0 1 51.991 0H56V73.6H51.991A1.3 1.3 0 0 1 50.744 72.667A3.3 3.3 0 0 0 44.413 72.667A1.3 1.3 0 0 1 43.166 73.6H0Z'/%3E%3C/svg%3E")!important;mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 73.6' preserveAspectRatio='none'%3E%3Cpath d='M0 0H43.166A1.3 1.3 0 0 1 44.413 0.933A3.3 3.3 0 0 0 50.744 0.933A1.3 1.3 0 0 1 51.991 0H56V73.6H51.991A1.3 1.3 0 0 1 50.744 72.667A3.3 3.3 0 0 0 44.413 72.667A1.3 1.3 0 0 1 43.166 73.6H0Z'/%3E%3C/svg%3E")!important}
+.win-banner .wb-ticket::after{left:calc(85.0% - 1.5px)!important}
+
+/* без строки «Скретч-карта — только при выигрыше»: кнопки и ссылка поднимаются на её высоту (22px) */
+.phone .cd-sheet.cd-a .cd-link{top:400px!important}.phone .cd-sheet.cd-b .cd-link{top:404px!important}.phone .cd-sheet.cd-c .cd-link{top:533px!important}
+.phone .cd-sheet.cd-a .cd-btn{top:444px!important}.phone .cd-sheet.cd-b .cd-btn{top:448px!important}.phone .cd-sheet.cd-c .cd-btn{top:577px!important}
+.phone .cd-sheet.cd-b.cd-nolink .cd-btn{top:404px!important}
+
+/* без ссылки «Подробнее об участии»: кнопка встаёт на её место */
+.phone .cd-sheet.cd-c .cd-btn{top:533px!important}
+
+/* шторка с картой: тексты копирайтера (10.12) — плашка шире, текст в 3 строки, кнопка ниже */
+.phone .cd-sheet.cd-b .cd-tag{width:max-content!important;left:50%!important;transform:translateX(-50%)}
+.phone .cd-sheet.cd-b.cd-nolink .cd-btn{top:448px!important}
