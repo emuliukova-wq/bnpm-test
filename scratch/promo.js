@@ -32,7 +32,7 @@ window.PromoBanner=(()=>{
   return c.toDataURL()}catch(e){return ''}})();
  const T={listing:{ty:10,card:[229,10,58,90],coin:[273,28]},home:{ty:24,card:[256,26.473,78.465,122.225],coin:[279,56]}};
  const html=v=>{const t=T[v],c=t.card;
-  return SVG[v][0]+'<strong class="pr-title" style="top:'+t.ty+'px">Шанс выиграть<br>100%'+NB+'покупки</strong>'+(v==='home'?'<span class="pr-ind" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>':'')+SVG[v][1]+
+  return SVG[v][0]+'<strong class="pr-title" style="top:'+t.ty+'px">Хотите заказ<br>бесплатно?</strong>'+(v==='home'?'<span class="pr-ind" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>':'')+SVG[v][1]+
   '<span class="pr-card pr-tix pr-one" style="left:'+c[0]+'px;top:'+c[1]+'px;width:'+c[2]+'px;height:'+c[3]+'px"><b class="pr-q" aria-hidden="true">?</b></span>'+(SHIM?'<span class="pr-shim" aria-hidden="true" style="background-image:url('+SHIM+')'+(v==='listing'?';left:210.6px;top:-26.1px;width:174.6px;height:157.1px':';left:211.3px;top:-1.5px;width:200px;height:180px')+'"></span>':'')+'<span class="pr-coin" style="left:'+t.coin[0]+'px;top:'+t.coin[1]+'px"></span>'+(v==='listing'?STARS:'');};
  return {html,shim:()=>SHIM,bg:(v,prefix)=>SVG[v][0].split(v+'-').join(prefix+'-')};
 })();
