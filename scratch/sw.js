@@ -1,10 +1,31 @@
-// Кэш для коридорного теста: всё, что раз загрузилось, дальше берётся с телефона (быстро и без интернета).
-const C='bnpm-test';
-self.addEventListener('install',e=>self.skipWaiting());
-self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
-self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
- e.respondWith((async()=>{const c=await caches.open(C);const hit=await c.match(r,{ignoreSearch:true});
-  // html и скрипты — сначала сеть (чтобы правки доезжали), без сети — из кэша; картинки — сначала кэш
-  const fresh=/\.(html|js|css|webmanifest)$/.test(new URL(r.url).pathname)||r.mode==='navigate';
-  if(hit&&!fresh)return hit;
-  try{const res=await fetch(r);if(res.ok)c.put(r,res.clone());return res}catch(err){if(hit)return hit;throw err}})());});
+// Cache assets as the participant opens each screen. Versioned assets have distinct keys.
+const CACHE_NAME = 'bnpm-research-mobile-2';
+self.addEventListener('install', event => event.waitUntil(self.skipWaiting()));
+self.addEventListener('activate', event => event.waitUntil((async () => {
+  await caches.delete('bnpm-test');
+  await self.clients.claim();
+})()));
+self.addEventListener('fetch', event => {
+  const request = event.request;
+  if (request.method !== 'GET' || request.headers.has('range') || new URL(request.url).origin !== self.location.origin) return;
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    const isPage = request.mode === 'navigate';
+    const url = new URL(request.url);
+    const isCode = /\.(html|css|js|webmanifest)$/.test(url.pathname);
+    const key = isPage ? url.origin + url.pathname : request;
+    const cached = await cache.match(key);
+    if (cached && !isPage && !isCode) return cached;
+    try {
+      const response = await fetch(request);
+      if (response.ok && response.status === 200) {
+        const copy = response.clone();
+        event.waitUntil(cache.put(key, copy).catch(() => {}));
+      }
+      return response;
+    } catch (error) {
+      if (cached) return cached;
+      throw error;
+    }
+  })());
+});

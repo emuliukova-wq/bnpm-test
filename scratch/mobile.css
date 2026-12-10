@@ -1,0 +1,52 @@
+@font-face{font-family:Inter;src:url('inter-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url('inter-500.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Inter;src:url('inter-600.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Inter;src:url('inter-700.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Inter;src:url('inter-800.woff2') format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:TTUzum;src:url('tt-uzum-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:TTUzum;src:url('tt-uzum-DemiBold.woff2') format('woff2');font-weight:600;font-display:swap}
+
+/* The exported home artwork ends where the live tab bar begins. */
+.home-feed{position:absolute;inset:0 0 74px;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:none}
+.home-content{position:relative;width:360px;min-height:702px;height:100%;background:#fff}
+.home-screen .home-bg{width:360px;height:702px}
+.cor-test #cor-stage{background:#fff}
+.cor-test .phone #screen,.cor-test .home-screen{height:100%;min-height:0}
+.cor-test .home-feed,.cor-test .shopping-listing .sl-scroll{bottom:calc(50px + env(safe-area-inset-bottom,0px))}
+.cor-test .home-content{container-type:size}
+.cor-test .home-content::after{content:"";position:absolute;left:0;right:0;top:480px;bottom:0;pointer-events:none;background:url('home-market.webp') center bottom / 100% auto no-repeat}
+.cor-test .home-content::after{background-size:360px max(702px,100cqh)}
+.cor-test #screen .sl-bottom{height:calc(50px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);background:white}
+.cor-test #screen .sl-scroll{position:absolute;top:88px;height:auto}
+.cor-test #screen .home-screen,.cor-test #screen .shopping-listing{border-radius:0}
+.cor-test #screen .sl-handle,.cor-test #screen .android-system-nav,.cor-test #screen .android-nav,.cor-test #screen .cd-nav,.cor-test #screen .wl-nav,.cor-test #screen .home-indicator,.cor-test #screen .od-handle{display:none!important}
+.cor-test #screen.cart-v2 .cart-bottom{height:auto;padding-bottom:env(safe-area-inset-bottom,0px);bottom:0}
+.cor-test #screen.cart-v2 .cart-scroll{position:absolute;top:128px;bottom:calc(150px + env(safe-area-inset-bottom,0px));height:auto;width:100%;overflow-y:auto}
+.cor-test #screen.checkout-v3 .bottom{height:auto;min-height:0;bottom:0;padding-bottom:env(safe-area-inset-bottom,0px)}
+.cor-test #screen.checkout-v3 .checkout-body{position:absolute;top:104px;bottom:calc(136px + env(safe-area-inset-bottom,0px));width:100%;height:auto;overflow-y:auto}
+.cor-test .phone .cd-sheet{isolation:isolate}
+.phone .cd-sheet .cd-bg{z-index:-2}
+.phone .cd-sheet .cd-aur{z-index:-1}
+.phone .cd-sheet{isolation:isolate}
+.phone .cd-sheet .cd-art{z-index:1}
+.phone .cd-sheet .cd-fr{z-index:0}
+.phone .cd-sheet .cd-card{z-index:1}
+.phone .cd-sheet .cd-coin,.phone .cd-sheet .fc-sp{z-index:2}
+.cor-test #screen .platinum-veil,.cor-test #screen .platinum-scene{height:100%;border-radius:0}
+.cor-test #screen .platinum-scene:not(.won):not(.lost) .stage{scale:var(--ticket-scale);transform-origin:top center}
+.cor-test #screen .platinum-scene:is(.won,.lost) h2.title{top:clamp(59px,12%,104px)}
+.cor-test #screen .platinum-scene:is(.won,.lost) .stage{top:max(160px,27%);scale:var(--result-scale);transform-origin:top center}
+.cor-test #screen .platinum-scene.won .cta,.cor-test #screen .platinum-scene.lost .lose-actions .lb1{top:auto;bottom:calc(58px + env(safe-area-inset-bottom,0px))}
+.cor-test #screen .platinum-scene.won .win-rules,.cor-test #screen .platinum-scene.lost .lose-actions .lb2{top:auto;bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+.cor-test #screen .platinum-scene .sbar{visibility:hidden}
+.cor-test #screen .platinum-scene canvas{touch-action:none}
+@keyframes sheet-arrive{from{transform:translateY(calc(100% + 20px))}to{transform:translateY(0)}}
+@keyframes veil-arrive{from{opacity:0}to{opacity:1}}
+@keyframes ticket-float{from{translate:0 1px}to{translate:0 -4px}}
+@keyframes coin-float{from{translate:0 1px;rotate:-3deg}to{translate:1px -6px;rotate:4deg}}
+@media(prefers-reduced-motion:no-preference){
+ .cor-test:not(.no-motion) .campaign-veil:not(.sheet-closing)>section>div{animation:sheet-arrive .32s cubic-bezier(.2,0,0,1) backwards}
+ .cor-test:not(.no-motion) .campaign-veil:not(.sheet-closing)::before{animation:veil-arrive .24s ease-out backwards}
+ .cor-test:not(.no-motion) .cd-art .cd-card,.cor-test:not(.no-motion) .promo2 .pr-card{animation:ticket-float 2.8s ease-in-out infinite alternate}
+ .cor-test:not(.no-motion) .cd-art .cd-coin,.cor-test:not(.no-motion) .promo2 .pr-coin{animation:coin-float 2.6s ease-in-out infinite alternate}
+}

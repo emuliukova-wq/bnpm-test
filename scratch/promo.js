@@ -6,16 +6,6 @@ window.PromoBanner=(()=>{
  const STARS=[[210.73,8.86,12,16.26,1],[214,46,9,0,.8],[188,31.65,9,21.84,.8]].map(s=>'<i class="fc-sp pr-star" aria-hidden="true" style="left:'+s[0]+'px;top:'+s[1]+'px;width:'+s[2]+'px;height:'+s[2]+'px;opacity:'+s[4]+';rotate:'+s[3]+'deg"></i>').join('');
  /* Баннер главной: билет в стиле карт розыгрыша (без надписей и перфорации), серебристое напыление и шиммер от монеты */
  /* Карта в баннерах — билет розыгрыша. Корешок с перфорацией и вырезами только там, где карта видна почти целиком (подборка) */
- const mkTix=(W,H,stub,qx,qy,qs)=>{try{const S=3,c=document.createElement('canvas');c.width=W*S;c.height=H*S;const x=c.getContext('2d');x.scale(S,S);
-  const R=(a,b)=>a+Math.random()*(b-a),r=stub?W*28/300:W*.13;x.beginPath();x.moveTo(r,0);x.arcTo(W,0,W,H,r);x.arcTo(W,H,0,H,r);x.arcTo(0,H,0,0,r);x.arcTo(0,0,W,0,r);x.closePath();x.clip();
-  const g=x.createLinearGradient(0,0,W*.55,H);[[0,'#ffe3b0'],[.18,'#f2c9e6'],[.38,'#c8b6ff'],[.62,'#8f6cf5'],[.82,'#5a33d6'],[1,'#4321b8']].forEach(s=>g.addColorStop(s[0],s[1]));x.fillStyle=g;x.fillRect(0,0,W,H);
-  const sh=x.createLinearGradient(0,0,W,H*.6);sh.addColorStop(.3,'rgba(255,255,255,0)');sh.addColorStop(.45,'rgba(255,255,255,.4)');sh.addColorStop(.6,'rgba(255,255,255,0)');x.fillStyle=sh;x.fillRect(0,0,W,H);
-  for(let i=0;i<W*H*.1;i++){x.fillStyle='rgba(255,255,255,'+R(.25,.85)+')';const s=R(.15,.45);x.fillRect(R(0,W),R(0,H),s,s)}
-  for(let i=0;i<14;i++){const px=R(4,W-4),py=R(4,H-4),q=R(.5,1.1),sg=x.createRadialGradient(px,py,0,px,py,q*3);sg.addColorStop(0,'rgba(255,255,255,1)');sg.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=sg;x.beginPath();x.arc(px,py,q*3,0,7);x.fill()}
-  if(qs){x.font='700 '+qs+'px Inter, system-ui, sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillStyle='rgba(255,255,255,.55)';x.fillText('?',qx,qy)}
-  if(stub){const sx=W-stub;for(let y=5;y<H-3;y+=3){x.fillStyle='rgba(255,255,255,.9)';x.beginPath();x.arc(sx,y+.5,.75,0,7);x.fill();x.fillStyle='rgba(30,10,85,.7)';x.beginPath();x.arc(sx,y,.75,0,7);x.fill()}}
-  return c.toDataURL()}catch(e){return ''}};
- const TIX=mkTix(78,122,0,0,0,0),TIX_L=mkTix(58,90,58*48/300,24,36,30);
  /* Один шиммер на оба баннера. Свет на монете падает сверху-слева (блик на верхней кромке и левом ребре, низ и правый край в тени),
     поэтому ореол и искры сильнее и дальше со стороны света и почти гаснут на теневой стороне */
  const SHIM=(()=>{try{const S=3,W=200,H=180,c=document.createElement('canvas');c.width=W*S;c.height=H*S;const x=c.getContext('2d');x.scale(S,S);

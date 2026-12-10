@@ -1,7 +1,7 @@
 /* Главная (Figma 932:34359): статичная вёрстка + живой баннер розыгрыша. */
 window.HomeScreen=(()=>{
  const fresh=f=>`<img src="../assets/flow-v3/${f}" alt="">`;
- const build=()=>`<section class="home-screen" data-node-id="932:34359" aria-label="Главная"><img class="home-bg" src="../assets/home/main.jpg?v=2" alt=""><div class="home-promo-wrap"><button class="sl-promo home-promo promo2" id="home-promo" aria-label="Подробнее о шансе выиграть 100% покупки">${PromoBanner.html('home')}</button></div><button class="home-cats" id="home-catalog" aria-label="Категории: перейти в подборку товаров"></button>${ShoppingListing.markup.match(/<footer class="sl-bottom">[\s\S]*?<\/footer>/)[0].replace('id="listing-cart"','id="home-cart"')}</section>`;
+ const build=()=>`<section class="home-screen" data-node-id="932:34359" aria-label="Главная"><div class="home-feed"><div class="home-content"><img class="home-bg" fetchpriority="high" width="360" height="702" src="home-market.webp" alt=""><div class="home-promo-wrap"><button class="sl-promo home-promo promo2" id="home-promo" aria-label="Подробнее о шансе выиграть 100% покупки">${PromoBanner.html('home')}</button></div><button class="home-cats" id="home-catalog" aria-label="Категории: перейти в подборку товаров"></button></div></div>${ShoppingListing.markup.match(/<footer class="sl-bottom">[\s\S]*?<\/footer>/)[0].replace('id="listing-cart"','id="home-cart"')}</section>`;
  function bind({onBanner,onCart,cartCount,onNotice,onCatalog}){
   document.querySelector('[data-listing-count]')&&(document.querySelector('[data-listing-count]').textContent=cartCount);
   document.querySelector('#home-promo').onclick=e=>onBanner(e.currentTarget);

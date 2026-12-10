@@ -257,7 +257,7 @@ body.demo-shell .cancel-win .cancel-order-body .cancel-order-description{width:a
 .phone .cd-sheet .cd-coin::before{content:'';position:absolute;inset:0;background:linear-gradient(200deg,rgba(150,110,255,0) 40%,rgba(120,80,240,.28) 100%);mix-blend-mode:color;-webkit-mask:url('../assets/onboarding-final/coin.png') center/contain no-repeat;mask:url('../assets/onboarding-final/coin.png') center/contain no-repeat;pointer-events:none}
 
 /* одна монета во всём макете: золото с мягким фиолетовым рефлексом запечено в coin-uzum.png */
-.phone .cd-sheet .cd-coin{background-image:url('../assets/coin-uzum.png?v=1')}
+.phone .cd-sheet .cd-coin{background-image:url('uzum-coin.webp')}
 .phone .cd-sheet .cd-coin::before,.phone .cd-sheet .cd-coin::after{content:none}
 
 /* баннер «Начислим» на экране «Заказ оформлен»: та же серия, что баннеры на главной и в подборке — тот же фон, выигрышный билет, монета, шиммер */
@@ -269,11 +269,11 @@ body.demo-shell .cancel-win .cancel-order-body .cancel-order-description{width:a
 .win-banner .wb-ticket{position:absolute;left:222px;top:14px;width:60px;height:73.6px;transform-origin:0 0;transform:rotate(-4deg);background:url('../assets/win-ticket-mini.png?v=1') 0 0/100% 100% no-repeat;filter:drop-shadow(0 6px 9px rgba(30,10,90,.4))}
 .win-banner .wb-ticket b{position:absolute;left:0;top:34%;width:84%;text-align:center;font:700 16px/1 TTUzum,Arial,sans-serif;letter-spacing:-.02em;background:linear-gradient(100deg,#e0f8fa,#def0f8 48%,#eee6f7);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
 .win-banner .wb-shim{position:absolute;left:215px;top:-1.5px;width:150px;height:135px;background:0 0/100% 100% no-repeat;mix-blend-mode:screen;pointer-events:none}
-.win-banner .wb-coin{position:absolute;left:270px;top:46px;width:42px;height:42px;background:url('../assets/coin-uzum.png?v=1') center/contain no-repeat}
+.win-banner .wb-coin{position:absolute;left:270px;top:46px;width:42px;height:42px;background:url('uzum-coin.webp') center/contain no-repeat}
 .win-banner .wb-star{position:absolute;filter:drop-shadow(0 0 2px rgba(190,215,255,.9))}
 
 /* шторка выигрыша из «Моих заказов»: тот же билет, что в шторке «Шанс выиграть», с «100%» вместо «?» */
-.phone .cd-sheet .cd-card.cd-tix.cd-tix-win{background:url('../assets/tix-coat-noq.png?v=1') center/contain no-repeat}
+.phone .cd-sheet .cd-card.cd-tix.cd-tix-win{background:url('promo-ticket-plain.webp') center/contain no-repeat}
 .phone .cd-sheet .cd-tix-win b{position:absolute;left:0;top:70px;width:83%;text-align:center;font:700 23px/1 TTUzum,Arial,sans-serif;letter-spacing:-.02em;background:linear-gradient(100deg,#e0f8fa,#def0f8 48%,#eee6f7);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
 .phone .cd-sheet.cd-win .cd-p{position:absolute;left:24px;right:24px;top:307px;margin:0;text-align:center;font:400 14px/20px var(--market-font-family-body);color:rgba(236,232,255,.82);text-wrap:balance}
 .phone .cd-sheet.cd-b.cd-nolink.cd-win .cd-btn{top:379px!important}
@@ -292,17 +292,17 @@ body.demo-shell .cancel-win .cancel-order-body .cancel-order-description{width:a
 
 /* широкая карта в шторках и на баннере «Заказ оформлен» (утверждено 10.12): та же карта, что на экране стирания, шире; баннеры главной и подборки, стирание, выигрыш и проигрыш не меняются */
 .phone .cd-sheet .cd-card.cd-tix{left:17px!important;width:133px!important;height:163px!important;object-fit:fill!important}
-.phone .cd-sheet .cd-card.cd-tix.cd-tix-win{background:url('../assets/tix-coat-wide.png?v=1') 0 0/100% 100% no-repeat!important}
+.phone .cd-sheet .cd-card.cd-tix.cd-tix-win{background:url('promo-ticket.webp') 0 0/100% 100% no-repeat!important}
 .phone .cd-sheet .cd-tix-win .wb-100{position:absolute;left:0;top:56px;width:86%;height:52px;overflow:visible}
-.win-banner .wb-ticket::before{background-image:url('../assets/tix-coat-wide.png?v=1')!important;-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 73.6' preserveAspectRatio='none'%3E%3Cpath d='M0 0H47.196A1.3 1.3 0 0 1 48.443 0.933A3.3 3.3 0 0 0 54.774 0.933A1.3 1.3 0 0 1 56.021 0H60V73.6H56.021A1.3 1.3 0 0 1 54.774 72.667A3.3 3.3 0 0 0 48.443 72.667A1.3 1.3 0 0 1 47.196 73.6H0Z'/%3E%3C/svg%3E")!important;mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 73.6' preserveAspectRatio='none'%3E%3Cpath d='M0 0H47.196A1.3 1.3 0 0 1 48.443 0.933A3.3 3.3 0 0 0 54.774 0.933A1.3 1.3 0 0 1 56.021 0H60V73.6H56.021A1.3 1.3 0 0 1 54.774 72.667A3.3 3.3 0 0 0 48.443 72.667A1.3 1.3 0 0 1 47.196 73.6H0Z'/%3E%3C/svg%3E")!important}
+.win-banner .wb-ticket::before{background-image:url('promo-ticket.webp')!important;-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 73.6' preserveAspectRatio='none'%3E%3Cpath d='M0 0H47.196A1.3 1.3 0 0 1 48.443 0.933A3.3 3.3 0 0 0 54.774 0.933A1.3 1.3 0 0 1 56.021 0H60V73.6H56.021A1.3 1.3 0 0 1 54.774 72.667A3.3 3.3 0 0 0 48.443 72.667A1.3 1.3 0 0 1 47.196 73.6H0Z'/%3E%3C/svg%3E")!important;mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 73.6' preserveAspectRatio='none'%3E%3Cpath d='M0 0H47.196A1.3 1.3 0 0 1 48.443 0.933A3.3 3.3 0 0 0 54.774 0.933A1.3 1.3 0 0 1 56.021 0H60V73.6H56.021A1.3 1.3 0 0 1 54.774 72.667A3.3 3.3 0 0 0 48.443 72.667A1.3 1.3 0 0 1 47.196 73.6H0Z'/%3E%3C/svg%3E")!important}
 .win-banner .wb-ticket::after{left:calc(86% - 1.5px)!important}
 
 /* карта в шторках и на баннере «Заказ оформлен» чуть уже (вариант 1, 10.12): 124×163 в шторках, 56×73.6 на баннере */
 .phone .cd-sheet .cd-card.cd-tix{left:26px!important;width:124px!important}
-.phone .cd-sheet .cd-card.cd-tix.cd-tix-win{background-image:url('../assets/tix-coat-wide.png?v=2')!important}
+.phone .cd-sheet .cd-card.cd-tix.cd-tix-win{background-image:url('promo-ticket.webp')!important}
 .phone .cd-sheet .cd-tix-win .wb-100{width:85.0%!important}
 .win-banner .wb-ticket{left:226px!important;width:56px!important}
-.win-banner .wb-ticket::before{background-image:url('../assets/tix-coat-wide.png?v=2')!important;-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 73.6' preserveAspectRatio='none'%3E%3Cpath d='M0 0H43.166A1.3 1.3 0 0 1 44.413 0.933A3.3 3.3 0 0 0 50.744 0.933A1.3 1.3 0 0 1 51.991 0H56V73.6H51.991A1.3 1.3 0 0 1 50.744 72.667A3.3 3.3 0 0 0 44.413 72.667A1.3 1.3 0 0 1 43.166 73.6H0Z'/%3E%3C/svg%3E")!important;mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 73.6' preserveAspectRatio='none'%3E%3Cpath d='M0 0H43.166A1.3 1.3 0 0 1 44.413 0.933A3.3 3.3 0 0 0 50.744 0.933A1.3 1.3 0 0 1 51.991 0H56V73.6H51.991A1.3 1.3 0 0 1 50.744 72.667A3.3 3.3 0 0 0 44.413 72.667A1.3 1.3 0 0 1 43.166 73.6H0Z'/%3E%3C/svg%3E")!important}
+.win-banner .wb-ticket::before{background-image:url('promo-ticket.webp')!important;-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 73.6' preserveAspectRatio='none'%3E%3Cpath d='M0 0H43.166A1.3 1.3 0 0 1 44.413 0.933A3.3 3.3 0 0 0 50.744 0.933A1.3 1.3 0 0 1 51.991 0H56V73.6H51.991A1.3 1.3 0 0 1 50.744 72.667A3.3 3.3 0 0 0 44.413 72.667A1.3 1.3 0 0 1 43.166 73.6H0Z'/%3E%3C/svg%3E")!important;mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 73.6' preserveAspectRatio='none'%3E%3Cpath d='M0 0H43.166A1.3 1.3 0 0 1 44.413 0.933A3.3 3.3 0 0 0 50.744 0.933A1.3 1.3 0 0 1 51.991 0H56V73.6H51.991A1.3 1.3 0 0 1 50.744 72.667A3.3 3.3 0 0 0 44.413 72.667A1.3 1.3 0 0 1 43.166 73.6H0Z'/%3E%3C/svg%3E")!important}
 .win-banner .wb-ticket::after{left:calc(85.0% - 1.5px)!important}
 
 /* без строки «Скретч-карта — только при выигрыше»: кнопки и ссылка поднимаются на её высоту (22px) */
