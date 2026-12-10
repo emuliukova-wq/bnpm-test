@@ -1,1 +1,23 @@
-{"name": "Uzum Market · тест", "short_name": "Uzum тест", "start_url": "index.html", "scope": "./", "display": "standalone", "orientation": "portrait", "background_color": "#000000", "theme_color": "#000000", "icons": [{"src": "icon-180.png", "sizes": "180x180", "type": "image/png"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}]}
+{
+  "name": "Uzum Market · прототип",
+  "short_name": "Uzum Market",
+  "start_url": "./index.html?s=test&app=1",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#7000ff",
+  "icons": [
+    {
+      "src": "icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "id": "./index.html"
+}

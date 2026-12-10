@@ -1,5 +1,7 @@
 // Continues the 2026-10-08 local prototype; Figma source IDs are retained on rebuilt screens.
-const $=s=>document.querySelector(s),M=DrawModel,key='uzum-scratch-demo-v1';
+const entryParams = new URLSearchParams(location.search);
+const scratchPreview = entryParams.get('preview') === 'scratch';
+const $=s=>document.querySelector(s),M=DrawModel,key=scratchPreview?'uzum-scratch-preview-v1':'uzum-scratch-demo-v1';
 let listingReturn=null,onboardingStep=0,hasCard=true,welcomeShown=false;
 let chosenOutcome='win',record,busy=false,timers=[],screen='cart',storageAvailable=true,scene=null,replaying=false,closeShare=null,clearOrderConfetti=null;
 const scratchOptionKey='uzum-scratch-options-v2';
@@ -10,7 +12,8 @@ let scratchOptions={...scratchDefaults};try{scratchOptions=validScratchOptions(J
 
 const format=n=>new Intl.NumberFormat('ru-RU').format(n);
 const money=()=>format(record.amount)+' сум';
-const reduced=()=>$('#motion').checked||matchMedia('(prefers-reduced-motion: reduce)').matches;
+let researcherMotion = false;
+const reduced=()=>$('#motion').checked || (!researcherMotion && matchMedia('(prefers-reduced-motion: reduce)').matches);
 const img=(file,alt='',cls='')=>`<img src="${prototypeImage(file)}" alt="${alt}"${cls?` class="${cls}"`:''}>`;
 const primary=(text,id,secondary=false)=>`<button class="${secondary?'secondary':'primary'}" id="${id}">${text}</button>`;
 const home='<div class="android-system-nav" aria-hidden="true"><span>◁</span><span>○</span><span>□</span></div>';
@@ -220,9 +223,8 @@ document.querySelectorAll('#scratch-settings .seg').forEach(group=>group.addEven
 $('#ps-thr').oninput=()=>{scratchOptions.thr=Number($('#ps-thr').value)/100;saveScratchOptions();syncScratchSettings();scene?.update({thr:scratchOptions.thr});};
 
 try{const saved=JSON.parse(localStorage.getItem(key));record=M.restore(saved)||M.create();}catch{record=M.create();storageAvailable=false;}
-const entryParams = new URLSearchParams(location.search);
 const entryScenario = (entryParams.get('s') || location.hash.slice(1)).toLowerCase();
-const mobileTest = innerWidth <= 600 || ['win', 'lose', 'test'].includes(entryScenario);
+const mobileTest = scratchPreview || innerWidth <= 600 || ['win', 'lose', 'test'].includes(entryScenario);
 if (!mobileTest) {const v=entryParams.get('view');if(v==='recipient')recipient();else if(v==='onboarding')onboarding();else if(v==='listing')listing(homeScreen);else record.status==='unpaid'?homeScreen():order();}
 
 // Review annotations reuse the exact demo state and screens.
@@ -281,20 +283,23 @@ window.prototypeDemo={
    const height = viewport?.height || innerHeight;
    const availableWidth = width > height ? Math.min(width, height * .72) : width;
    const scale = Math.min(availableWidth, 500) / 360;
+   const insets = getComputedStyle(stage);
+   const safeTop = parseFloat(insets.paddingTop) || 0;
    const header = 32;
-   const logicalHeight = height / scale + header;
+   const logicalHeight = (height - safeTop) / scale + header;
    stage.style.width = width + 'px';
    stage.style.height = height + 'px';
    phone.style.height = logicalHeight + 'px';
    const headingTop = Math.max(62, Math.min(104, logicalHeight * .115));
    const cardTop = headingTop + 115;
-   const safeBottom = parseFloat(getComputedStyle(stage).paddingBottom) || 0;
+   const safeBottom = (parseFloat(insets.paddingBottom) || 0) / scale;
+   phone.style.setProperty('--safe-bottom',safeBottom+'px');
    phone.style.setProperty('--result-heading-top', headingTop + 'px');
    phone.style.setProperty('--result-card-top', cardTop + 'px');
    phone.style.setProperty('--result-scale', Math.min(1, (logicalHeight - cardTop - 120 - safeBottom) / 368));
    phone.style.setProperty('--scratch-gap', Math.max(12, Math.min(40, (logicalHeight - 580) / 4)) + 'px');
    phone.style.setProperty('--ticket-scale', Math.min(1, Math.max(.50, (logicalHeight - 250) / 420)));
-   phone.style.transform = `translate(${(width - 360 * scale) / 2}px, ${-header * scale}px) scale(${scale})`;
+   phone.style.transform = `translate(${(width - 360 * scale) / 2}px, ${safeTop - header * scale}px) scale(${scale})`;
  }
  window.addEventListener('resize', fit);
  viewport?.addEventListener('resize', fit);
@@ -302,10 +307,44 @@ window.prototypeDemo={
  const pick=document.createElement('div');pick.id='cor-pick';pick.setAttribute('aria-label','Выбор сценария');
  pick.innerHTML='<h1>Коридорный тест</h1><p>Выберите сценарий и&nbsp;передайте телефон. Начнётся с&nbsp;главной.</p><button type="button" data-o="win">С&nbsp;выигрышем</button><button type="button" data-o="lose">Без выигрыша</button><small>Вернуться к&nbsp;выбору: удерживать левый верхний угол экрана 1,5&nbsp;секунды.</small>';
  document.body.appendChild(pick);stage.inert=true;
- function start(o){const sel=document.querySelector('#outcome');pick.hidden=true;stage.inert=false;
-  if(sel){sel.value=o;sel.onchange&&sel.onchange();}fit();}
- pick.addEventListener('click',e=>{const b=e.target.closest('button[data-o]');if(b)start(b.dataset.o);});
- if(want==='win'||want==='lose')start(want);
+ const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+ const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+ const preparing = entryParams.get('app') === '1';
+ const systemReducesMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if (systemReducesMotion) {
+   const label = document.createElement('label');
+   label.className = 'motion-choice';
+   label.innerHTML = '<input type="checkbox"> Включить полную анимацию розыгрыша для этого теста';
+   const checkbox = label.querySelector('input');
+   checkbox.addEventListener('change', () => {researcherMotion = checkbox.checked;});
+   pick.insertBefore(label, pick.querySelector('button'));
+ }
+ if (preparing && ios && !standalone) {
+   const note = document.createElement('p');
+   note.className = 'install-help';
+   note.textContent = 'Чтобы убрать панель браузера, откройте ссылку в Safari. Нажмите «Поделиться» → «На экран Домой», включите «Открывать как веб-приложение» и нажмите «Добавить». Откройте прототип с появившейся иконки.';
+   pick.querySelector('h1').after(note);
+ }
+ function start(o){
+   pick.hidden=true;stage.inert=false;
+   if(scratchPreview){
+     chosenOutcome=o;save(M.pay(M.create(),o));surprise(true,true);
+   }else{
+     const sel=document.querySelector('#outcome');sel.value=o;sel.onchange();
+   }
+   fit();
+ }
+ pick.addEventListener('click', e=>{
+   const button=e.target.closest('button[data-o]');
+   if(!button)return;
+   if(!standalone && document.fullscreenEnabled && !document.fullscreenElement){
+     document.documentElement.requestFullscreen().catch(()=>{});
+   }
+   start(button.dataset.o);
+ });
+ if (scratchPreview) {
+   if (!systemReducesMotion) start(want==='lose'?'lose':'win');
+ } else if(want==='win'||want==='lose') start(want);
  // скрытый возврат к выбору: удержание левого верхнего угла
  let t=0,swallow=false;
  addEventListener('pointerdown',e=>{if(!pick.hidden)return;if(e.clientX<56&&e.clientY<56){clearTimeout(t);t=setTimeout(()=>{swallow=true;pick.hidden=false;stage.inert=true;},1500);}},true);

@@ -27,7 +27,7 @@ function setup(){
  coatC.width=W*DPR;coatC.height=H*DPR;coat=coatC.getContext('2d');
  fxC.width=screen.clientWidth*DPR;fxC.height=screen.clientHeight*DPR;fx=fxC.getContext('2d');
  maskC=document.createElement('canvas');maskC.width=W*DPR;maskC.height=H*DPR;mask=maskC.getContext('2d');mask.scale(DPR,DPR);
- const gc=document.createElement('canvas');gc.width=gc.height=48;gctx=gc.getContext('2d',{willReadFrequently:true});gctx.canvas=gc;
+ const gc=document.createElement('canvas');gc.width=gc.height=48;gctx=gc.getContext('2d',{willReadFrequently:true});
  coin.width=coin.height=120*DPR;cctx=coin.getContext('2d');
  buildTexture();
 }
@@ -111,10 +111,10 @@ function drawWordmark(c,kind){
  }
  try{c.letterSpacing='0px'}catch(e){}c.restore();
 }
-let silverTexURL=null;const TICKET=true;
+let silverTexURL=null;
 function drawGlint(t){
  // перелив на серебре идёт всегда, медленно, как при повороте карты к свету
- if(opt.coat==='silver'&&!reduced&&!TICKET){
+ if(opt.coat==='silver'&&!reduced){
   const k=(t/5200)%1,sh=(k*2-1)*W*1.6;
   coat.save();coat.setTransform(DPR,0,0,DPR,0,0);coat.globalCompositeOperation='source-atop';coat.globalAlpha=.32;
   const ig=coat.createLinearGradient(sh-W,H,sh+W,0);
@@ -165,7 +165,7 @@ function local(e){const [r,s]=rects();return {x:(e.clientX-r.left)*W/r.width,y:(
 const cglow=find('cglow');let coinX=0,coinY=0;
 function placeCoin(sx,sy){coinX=sx;coinY=sy;coin.style.left=sx+'px';coin.style.top=sy+'px';cglow.style.left=sx+'px';cglow.style.top=(sy-14)+'px'}
 function cardOrigin(){const [r,s]=rects();return {x:(r.left-s.left)*screen.clientWidth/s.width,y:(r.top-s.top)*screen.clientHeight/s.height}}
-function restCoin(){const p=cardOrigin();placeCoin(p.x+W-74,p.y+H*.5)}
+function restCoin(){const p=toScreen(W-74,H*.5);placeCoin(p.sx,p.sy)}
 // иней: каждый проход снимает часть, края мягкие
 const frost=find('frost');let fmC=null,fmX=null,fmT=0,frostCarry=0;
 const frostDot=(()=>{const s=document.createElement('canvas');s.width=s.height=128;const x=s.getContext('2d');const g=x.createRadialGradient(64,64,0,64,64,64);
@@ -229,7 +229,10 @@ sprites.push(coinSprites[0]);
 let sparks=[],boost=0;
 const motes=Array.from({length:reduced?14:42},()=>({x:rnd(0,360),y:rnd(0,780),r:rnd(.8,2.6),vx:rnd(-.12,.12),vy:-rnd(.12,.45),ph:rnd(0,6.28),a:rnd(.35,.9),c:[0,1,1,2,3][Math.floor(rnd(0,5))]}));
 function spark(x,y,vx,vy,g,r,life,c){if(!reduced)sparks.push({x,y,vx,vy,g,r,life,max:life,c})}
-function dustBurst(){if(reduced)return;const cx=180,cy=408,hw=150,hh=184;
+function dustBurst(){if(reduced)return;
+ const stage=root.querySelector('.stage'),rect=stage.getBoundingClientRect(),viewport=screen.getBoundingClientRect();
+ const sx=screen.clientWidth/viewport.width,sy=screen.clientHeight/viewport.height;
+ const hw=rect.width*sx/2,hh=rect.height*sy/2,cx=(rect.left-viewport.left)*sx+hw,cy=(rect.top-viewport.top)*sy+hh;
  for(let i=0;i<260;i++){const a=rnd(0,6.28),k=rnd(.3,1.05),x=cx+Math.cos(a)*hw*k,y=cy+Math.sin(a)*hh*k,v=rnd(1.5,7);
   sparks.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-rnd(.5,2.5),g:.03,r:rnd(.7,2),life:rnd(90,180),max:180,c:i%3?2:5,b:1})}
  let n=0;const rain=()=>{if(disposed||n++>30)return;for(let i=0;i<7;i++)sparks.push({x:cx+rnd(-hw-24,hw+24),y:cy-hh-rnd(0,60),vx:rnd(-.35,.35),vy:rnd(.7,1.8),g:.008,r:rnd(.6,1.5),life:rnd(150,240),max:240,c:i%3?2:5,b:1});winTimers.push(setTimeout(rain,110))};rain();
@@ -238,12 +241,16 @@ function shimmer(x,x0,y0,w,h,n,S){S=S||1;const cols=['255,226,160','214,240,255'
  for(let i=0;i<n;i++){const px=(x0+rnd(4,w-4))*S,py=(y0+rnd(4,h-4))*S,s=rnd(.35,1.05)*S,a=rnd(.35,.85),col=cols[i%4];x.fillStyle='rgba('+col+','+a+')';
   if(Math.random()<.22){const L=s*2.6;x.beginPath();x.moveTo(px,py-L);x.quadraticCurveTo(px,py,px+L,py);x.quadraticCurveTo(px,py,px,py+L);x.quadraticCurveTo(px,py,px-L,py);x.quadraticCurveTo(px,py,px,py-L);x.fill()}
   else{x.beginPath();x.arc(px,py,s*.6,0,7);x.fill()}}}
-function winDust(){const prize=root.querySelector('.sc>.prize');if(!prize||prize.querySelector('.wn-dust'))return;
- const S=2,c=document.createElement('canvas');c.width=300*S;c.height=368*S;const x=c.getContext('2d');
- shimmer(x,0,0,252,368,520,S);
- const d=document.createElement('i');d.className='wn-dust';d.setAttribute('aria-hidden','true');d.style.backgroundImage='url('+c.toDataURL()+')';
- const c2=document.createElement('canvas');c2.width=c.width;c2.height=c.height;shimmer(c2.getContext('2d'),0,0,252,368,260,S);
- const g=document.createElement('i');g.className='wn-dust wn-glint';g.setAttribute('aria-hidden','true');g.style.backgroundImage='url('+c2.toDataURL()+')';prize.prepend(g);prize.prepend(d);}
+function winDust(){
+ const prize=root.querySelector('.sc>.prize');
+ if(!prize || prize.querySelector('.wn-dust'))return;
+ // Keep both layers on canvas: encoding PNGs during reveal stalls the first frames on mobile.
+ for(const [name,count] of [['wn-dust wn-glint',260],['wn-dust',520]]){
+  const layer=document.createElement('canvas');
+  layer.className=name;layer.width=600;layer.height=736;layer.setAttribute('aria-hidden','true');
+  shimmer(layer.getContext('2d'),0,0,252,368,count,2);prize.prepend(layer);
+ }
+}
 
 function measure(commit=false){
  const gc=gctx.canvas;gctx.clearRect(0,0,48,48);gctx.drawImage(maskC,0,0,48,48);
@@ -260,7 +267,7 @@ function haptic(label,ms){hapEl.textContent=label;try{if(!reduced)navigator.vibr
 let winTimers=[];
 // вспышка: заряд → взрыв света с ударной волной → светлый мир и карточка со счётчиком
 function flashReveal(){beginResult();if(!config.recipient)find('title').textContent='Это победа!';screen.classList.add('won','flashmode','flashing');stEl.textContent='открыто';haptic('заряд',[6,30,6,30,6]);barFill.style.width='100%';
- const p=cardOrigin(),cx=p.x+W/2,cy=p.y+H/2;
+ const center=toScreen(W/2,H/2),cx=center.sx,cy=center.sy;
  const shock=find('shock');shock.style.left=cx+'px';shock.style.top=cy+'px';
  // искры тянутся к карте, пока она заряжается
  if(!reduced)for(let i=0;i<32;i++){const a=rnd(0,6.28),d=rnd(150,240);spark(cx+Math.cos(a)*d,cy+Math.sin(a)*d,-Math.cos(a)*d/24,-Math.sin(a)*d/24,0,rnd(1,2.2),24,Math.floor(rnd(0,4)))}
@@ -286,7 +293,7 @@ stEl.textContent='открыто';haptic('успех',[10,40,20]);barFill.style.
  if(reduced)return;
  sc.classList.remove('rest');sc.classList.add('zoom','reveal-pop');boost=.15;coin.style.transform='';winDust();winTimers.push(setTimeout(dustBurst,250));
  winTimers.push(setTimeout(()=>{sc.classList.remove('reveal-pop');sc.classList.add('float');},1100));
- const p=cardOrigin(),cx=p.x+W/2,cy=p.y+H/2;
+ const center=toScreen(W/2,H/2),cx=center.sx,cy=center.sy;
  // мягкие светящиеся пылинки поднимаются от краёв карты
  const emit=(n,delay)=>winTimers.push(setTimeout(()=>{for(let i=0;i<n;i++){
   const side=Math.random(),ex=side<.5?cx+rnd(-W*.62,W*.62):cx+(Math.random()<.5?-1:1)*W*.6,ey=side<.5?cy+(Math.random()<.5?-1:1)*H*.58:cy+rnd(-H*.6,H*.6);
@@ -394,6 +401,7 @@ root.classList.toggle('ps-reduced',reduced);
 
 
 setup();reset();
+if(!isLose&&!reduced)winDust();
 if(config.revealed){showResult();config.onSettled?.();}
 raf=requestAnimationFrame(frame);
 (find('close').hidden?find('win-rules'):find('close')).focus({preventScroll:true});
