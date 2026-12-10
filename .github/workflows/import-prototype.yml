@@ -1,0 +1,25 @@
+name: Import verified BNPM prototype
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore the verified source branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          bundle="$RUNNER_TEMP/source.bundle"
+          gh release download bnpm-source-transfer --repo "$GITHUB_REPOSITORY" --pattern source.bundle --output "$bundle"
+          echo "b6268970b34287382ea709bf6c1386ff33c6583134e9a6274d421062741f007e  $bundle" | sha256sum --check
+          git bundle verify "$bundle"
+          git fetch "$bundle" refs/heads/main:refs/heads/verified-prototype
+          test "$(git rev-parse verified-prototype)" = 15a3d9371e3584274b99b8c1a0d2fdc909fe7f96
+          git push origin refs/heads/verified-prototype:refs/heads/main
