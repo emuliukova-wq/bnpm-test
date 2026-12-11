@@ -61,18 +61,11 @@
 .cor-test #screen .platinum-scene.won .cta,.cor-test #screen .platinum-scene.lost .lose-actions .lb1{top:auto;bottom:calc(58px + var(--safe-bottom,0px))}
 .cor-test #screen .platinum-scene.won .win-rules,.cor-test #screen .platinum-scene.lost .lose-actions .lb2{top:auto;bottom:calc(20px + var(--safe-bottom,0px))}
 .cor-test #screen .platinum-scene canvas{touch-action:none}
-@keyframes sheet-arrive{from{transform:translateY(calc(100% + 20px))}to{transform:translateY(0)}}
-@keyframes veil-arrive{from{opacity:0}to{opacity:1}}
 @keyframes ticket-float{from{translate:0 1px}to{translate:0 -4px}}
 @keyframes coin-float{from{translate:0 1px;rotate:-3deg}to{translate:1px -6px;rotate:4deg}}
-.cor-test:not(.no-motion) .campaign-veil:not(.sheet-closing)>section>div{animation:sheet-arrive .32s cubic-bezier(.2,0,0,1) backwards}
-.cor-test:not(.no-motion) .campaign-veil:not(.sheet-closing)::before{animation:veil-arrive .24s ease-out backwards}
 .cor-test:not(.no-motion) .cd-art .cd-card,.cor-test:not(.no-motion) .promo2 .pr-card{animation:ticket-float 2.8s ease-in-out infinite alternate}
 .cor-test:not(.no-motion) .cd-art .cd-coin,.cor-test:not(.no-motion) .promo2 .pr-coin{animation:coin-float 2.6s ease-in-out infinite alternate}
-/* The global reduced-motion rule covers elements. The overlay scrim is a pseudo-element. */
-@media(prefers-reduced-motion:reduce){
- html:not(.research-motion) .cor-test .campaign-veil:not(.sheet-closing)::before{animation:none}
-}
+
 
 .cor-test #screen .platinum-scene.won .sub{top:calc(var(--result-heading-top) + 52px)}
 .cor-test #screen .platinum-scene:not(.won):not(.lost) .stage{margin-top:var(--scratch-gap)}

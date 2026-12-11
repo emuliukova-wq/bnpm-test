@@ -6,8 +6,11 @@ window.CampaignScreens=(()=>{
  function dialog(host,{id,classes,title,html,trigger,onClose=()=>{}}){
   if(document.getElementById(id))return null;
   const previous=[...host.children].map(el=>[el,el.inert]);previous.forEach(([el])=>el.inert=true);
-  host.insertAdjacentHTML('beforeend',`<div class="campaign-veil ${classes}" id="${id}"><section role="dialog" aria-modal="true" aria-labelledby="${title}">${html}</section></div>`);
+  host.insertAdjacentHTML('beforeend',`<div class="campaign-veil sheet-entering ${classes}" id="${id}"><section role="dialog" aria-modal="true" aria-labelledby="${title}">${html}</section></div>`);
   const veil=document.getElementById(id),sheet=veil.querySelector('section');
+  // Commit the offscreen position before starting the slide.
+  void sheet.firstElementChild.offsetHeight;
+  veil.classList.remove('sheet-entering');
   function close(afterClose){SheetMotion.close(veil,sheet.firstElementChild,()=>{veil.remove();previous.forEach(([el,inert])=>{if(el.isConnected)el.inert=inert;});if(trigger?.isConnected)trigger.focus({preventScroll:true});onClose();afterClose?.();});}
   veil.addEventListener('click',e=>{const card=sheet.firstElementChild;if(e.target===veil||e.target.closest('[data-campaign-close]')||(card&&!card.contains(e.target)))close();});
   sheet.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close();}else if(e.key==='Tab'){const buttons=[...sheet.querySelectorAll('button,a[href]')].filter(el=>!el.disabled),first=buttons[0],last=buttons.at(-1);if(e.shiftKey&&(document.activeElement===first||document.activeElement===heading)){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});
