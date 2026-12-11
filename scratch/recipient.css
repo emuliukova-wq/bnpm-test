@@ -36,7 +36,7 @@
 #screen .dr-button>span{display:flex;align-items:center;justify-content:center;min-height:24px;padding:0 4px}
 #screen .dr-notice,#screen .dr-closed{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;justify-content:center;gap:24px;padding:28px;background:#170845;text-align:center}
 #screen .dr-notice h3{font:600 28px/36px TTUzum,sans-serif}
-@media(prefers-reduced-motion:reduce){#screen .dr-flash{display:none}}
+@media(prefers-reduced-motion:reduce){html:not(.research-motion) #screen .dr-flash{display:none}}
 /* Аврора вместо лучей и пятен */
 #screen .dr-rays,#screen .dr-flash,#screen .dr-bg>img{display:none!important}
 #screen .dr-coat-grain{display:none}
@@ -48,7 +48,7 @@
 #screen .dr-aurora .au-b,#screen .dr-aurora .au-d{display:none}
 #screen .dr-aurora .fc-sp{z-index:1}
 @keyframes au-spin{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){#screen .dr-aurora>i.au{animation:none}}
+@media(prefers-reduced-motion:reduce){html:not(.research-motion) #screen .dr-aurora>i.au{animation:none}}
 
 /* Story clip (approved three-stroke motion), pre-composited onto the screen background */
 #screen .dr-fit{position:absolute;left:0;top:0;width:360px;height:780px;transform-origin:0 0;z-index:2}
@@ -77,4 +77,4 @@
 #screen .ps-recipient .rcp-invite.in{opacity:1;transform:none}
 #screen .ps-recipient .rcp-invite p{margin:0}
 #screen .ps-recipient .rcp-invite .dr-invite-note{margin-top:11px!important}
-@media (prefers-reduced-motion:reduce){#screen .ps-recipient .rcp-invite{transition:none}}
+@media (prefers-reduced-motion:reduce){html:not(.research-motion) #screen .ps-recipient .rcp-invite{transition:none}}

@@ -150,7 +150,7 @@ body.demo-shell .cancel-win .cancel-order-body .cancel-order-description{width:a
 @keyframes fc-pop{from{transform:scale(.82);opacity:0}to{transform:none;opacity:1}}
 .fc-sp{animation:fc-tw 3.2s ease-in-out infinite}.fc-sp-s{animation-delay:-1s}.fc-sp-xs{animation-delay:-2s}
 @keyframes fc-tw{0%,100%{transform:scale(.7);opacity:.55}50%{transform:scale(1);opacity:1}}
-@media (prefers-reduced-motion:reduce){.fc-check,.fc-sp{animation:none}}
+@media (prefers-reduced-motion:reduce){html:not(.research-motion) :is(.fc-check,.fc-sp){animation:none}}
 .campaign-winner-sheet .winner-close{position:absolute;right:8px;top:8px;z-index:5;pointer-events:auto}
 /* Шторка-инфо: заморозка + карта */
 .campaign-listing-art{overflow:visible}

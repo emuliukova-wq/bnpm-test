@@ -10,8 +10,20 @@ function renderCoin(t){
  const S=120,C=60,idle=!down&&!sweeping&&!reduced;
  const rz=idle?Math.sin(t/1100)*.06:tilt*.006,bob=idle?Math.sin(t/900)*2.5:0;
  cctx.setTransform(DPR,0,0,DPR,0,0);cctx.clearRect(0,0,S,S);cctx.translate(C,C+bob);cctx.rotate(rz);
- // The approved PNG includes transparent padding; scale the whole coin and logo together.
+ // The approved artwork includes transparent padding; scale the whole coin and logo together.
  const D=138;cctx.drawImage(coinImage,-D/2,-D/2,D,D);
+ if(reduced)return;
+ const lightPosition=idle?Math.sin(t/900):Math.max(-1,Math.min(1,tilt/14));
+ const x=lightPosition*40;
+ const highlight=cctx.createLinearGradient(x-50,-60,x+50,60);
+ highlight.addColorStop(0,'rgba(255,248,220,0)');
+ highlight.addColorStop(.5,'rgba(255,248,220,.35)');
+ highlight.addColorStop(1,'rgba(255,248,220,0)');
+ cctx.save();
+ cctx.globalCompositeOperation='source-atop';
+ cctx.fillStyle=highlight;
+ cctx.fillRect(-C,-C,S,S);
+ cctx.restore();
 }
 // ================= демо =================
 const opt={note:'below',count:'static',layer:'silver',coinGlow:'on',reveal:'zoom',coat:'silver',brush:'coin',glint:'on',flecks:'on',thr:.6,...config.options};

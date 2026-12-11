@@ -11,5 +11,6 @@
 }
 .no-motion .campaign-veil::before,.no-motion .android-share-scrim,.no-motion .campaign-veil>section>div,.no-motion .android-share-sheet{transition:none}
 @media(prefers-reduced-motion:reduce){
- .campaign-veil::before,.android-share-scrim,.campaign-veil>section>div,.android-share-sheet{transition:none}
+ html:not(.research-motion) .campaign-veil::before,
+ html:not(.research-motion) :is(.android-share-scrim,.campaign-veil>section>div,.android-share-sheet){transition:none}
 }

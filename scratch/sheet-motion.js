@@ -7,7 +7,9 @@ window.SheetMotion=(()=>{
   let finished=false;
   const finish=()=>{if(finished)return;finished=true;exits.delete(layer);done();};
   exits.set(layer,finish);
-  if(immediate||document.body.classList.contains('no-motion')||matchMedia('(prefers-reduced-motion: reduce)').matches){finish();return;}
+  const systemReducesMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fullResearchMotion=document.documentElement.classList.contains('research-motion');
+  if(immediate||document.body.classList.contains('no-motion')||(systemReducesMotion&&!fullResearchMotion)){finish();return;}
   layer.classList.add('sheet-closing');
   panel.inert=true;
   const animations=panel.getAnimations();

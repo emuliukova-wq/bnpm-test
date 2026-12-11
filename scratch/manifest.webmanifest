@@ -1,7 +1,7 @@
 {
   "name": "Uzum Market · прототип",
   "short_name": "Uzum Market",
-  "start_url": "./index.html?s=test&app=1&v=5",
+  "start_url": "./index.html?s=test&app=1&v=6",
   "scope": "./",
   "display": "standalone",
   "display_override": ["fullscreen", "standalone"],
