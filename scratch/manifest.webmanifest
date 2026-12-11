@@ -1,9 +1,10 @@
 {
   "name": "Uzum Market · прототип",
   "short_name": "Uzum Market",
-  "start_url": "./index.html?s=test&app=1",
+  "start_url": "./index.html?s=test&app=1&v=5",
   "scope": "./",
   "display": "standalone",
+  "display_override": ["fullscreen", "standalone"],
   "orientation": "portrait",
   "background_color": "#ffffff",
   "theme_color": "#7000ff",

@@ -10,22 +10,29 @@
 .home-feed{position:absolute;inset:0 0 74px;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:none}
 .home-content{position:relative;width:360px;min-height:702px;height:100%;background:#fff}
 .home-screen .home-bg{width:360px;height:702px}
-.cor-test #cor-stage{background:#fff;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-.cor-test #cor-stage::before{content:"";position:absolute;z-index:2;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:inherit;pointer-events:none}
-.cor-test #cor-stage:has(.home-screen){background:#7000ff}
-.cor-test #cor-stage:has(.platinum-scene,.onboarding-scene,.recipient-scene){background:#211343}
+.cor-test #cor-stage{
+  width:100%;height:100%;height:100dvh;--app-surface:#fff;background-color:var(--app-surface);
+  padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);
+}
+.cor-test #cor-stage:has(.home-screen){--app-surface:#7000ff}
+.cor-test #cor-stage:has(.home-screen):has(.campaign-veil){--app-surface:#340b76}
+.cor-test #cor-stage:has(.platinum-scene,.onboarding-scene,.recipient-scene){--app-surface:#211343}
+.cor-test:has(#cor-pick:not([hidden])) #cor-stage{--app-surface:#0f0f0f}
 .cor-test #cor-pick{padding-top:max(24px,env(safe-area-inset-top));padding-bottom:max(24px,env(safe-area-inset-bottom));overflow:auto}
 .cor-test #cor-pick p.install-help{color:#dedbea;line-height:1.45}
-.cor-test .phone #screen,.cor-test .home-screen{height:100%;min-height:0}
+.cor-test #cor-stage #screen{position:absolute;inset:var(--retail-origin,0px) 0 0;height:auto;min-height:0}
+.cor-test #screen .home-screen{width:100%;height:100%;min-height:0;background:#7000ff}
+.cor-test #screen .home-feed{top:32px;background:white}
+.cor-test #screen .home-content{zoom:var(--home-zoom,1);margin-top:-32px}
 .cor-test .home-feed,.cor-test .shopping-listing .sl-scroll{bottom:calc(50px + var(--safe-bottom,0px))}
 .cor-test .home-content::after{content:"";position:absolute;left:0;right:0;top:480px;bottom:0;pointer-events:none;background:url('home-market.webp') center bottom / 100% 316.216216% no-repeat}
-.cor-test #screen .sl-bottom{height:calc(50px + var(--safe-bottom,0px));padding-bottom:var(--safe-bottom,0px);background:white}
-.cor-test #screen .sl-scroll{position:absolute;top:88px;height:auto}
+.cor-test #screen .sl-bottom{width:100%;height:calc(50px + var(--safe-bottom,0px));padding-bottom:var(--safe-bottom,0px);background:white}
+.cor-test #screen .sl-scroll{position:absolute;inset:88px 0 calc(50px + var(--safe-bottom,0px));height:auto}
 .cor-test #screen .home-screen,.cor-test #screen .shopping-listing{border-radius:0}
-.cor-test #screen .sl-handle,.cor-test #screen .android-system-nav,.cor-test #screen .android-nav,.cor-test #screen .cd-nav,.cor-test #screen .wl-nav,.cor-test #screen .home-indicator,.cor-test #screen .od-handle{display:none!important}
-.cor-test #screen.cart-v2 .cart-bottom{height:auto;padding-bottom:var(--safe-bottom,0px);bottom:0}
+.cor-test #screen :is(.sl-handle,.android-system-nav,.android-nav,.android-share-nav,.cd-nav,.wl-nav,.home-indicator,.od-handle,.navb,.campaign-home,.st-home,.cancel-system-nav,.listing-system-nav,.participation-home){display:none!important}
+.cor-test #screen.cart-v2 .cart-bottom{width:100%;height:auto;padding-bottom:var(--safe-bottom,0px);bottom:0}
 .cor-test #screen.cart-v2 .cart-scroll{position:absolute;top:128px;bottom:calc(150px + var(--safe-bottom,0px));height:auto;width:100%;overflow-y:auto}
-.cor-test #screen.checkout-v3 .bottom{height:auto;min-height:0;bottom:0;padding-bottom:var(--safe-bottom,0px)}
+.cor-test #screen.checkout-v3 .bottom{width:100%;height:auto;min-height:0;bottom:0;padding-bottom:var(--safe-bottom,0px)}
 .cor-test #screen.checkout-v3 .checkout-body{position:absolute;top:104px;bottom:calc(136px + var(--safe-bottom,0px));width:100%;height:auto;overflow-y:auto}
 .cor-test .phone .cd-sheet{isolation:isolate}
 .phone .cd-sheet .cd-bg{z-index:-2}
@@ -35,13 +42,24 @@
 .phone .cd-sheet .cd-fr{z-index:0}
 .phone .cd-sheet .cd-card{z-index:1}
 .phone .cd-sheet .cd-coin,.phone .cd-sheet .fc-sp{z-index:2}
-.cor-test #screen .platinum-veil,.cor-test #screen .platinum-scene{height:100%;border-radius:0}
+.cor-test #screen :is(.platinum-veil,.campaign-veil){top:calc(0px - var(--retail-origin,0px));bottom:0;height:auto;border-radius:0}
+.cor-test #screen .platinum-scene{width:100%;height:100%;border-radius:0}
+.cor-test #screen .platinum-scene .sbar{display:none!important}
+.cor-test #screen .platinum-scene .topbar{
+  margin-top:var(--safe-top,0px);
+  padding-inline:max(24px,var(--safe-left)) max(20px,var(--safe-right));
+}
+.cor-test #screen .platinum-scene.won .topbar{
+  top:calc(10px + var(--safe-top));left:max(24px,var(--safe-left));right:max(20px,var(--safe-right));
+  width:auto;margin:0;padding:0;
+}
+.cor-test #screen .platinum-scene .foot{padding-bottom:calc(12px + var(--safe-bottom))}
 .cor-test #screen .platinum-scene:not(.won):not(.lost) .stage{scale:var(--ticket-scale);transform-origin:top center}
-.cor-test #screen .platinum-scene:is(.won,.lost) h2.title{top:var(--result-heading-top)}
-.cor-test #screen .platinum-scene:is(.won,.lost) .stage{top:var(--result-card-top);scale:var(--result-scale);transform-origin:top center}
+.cor-test #screen .platinum-scene:is(.won,.lost) h2.title{left:calc(50% - 165px);top:var(--result-heading-top)}
+.cor-test #screen .platinum-scene:is(.won,.lost) .stage{left:calc(50% - 150.15px);top:var(--result-card-top);scale:var(--result-scale);transform-origin:top center}
+.cor-test #screen .platinum-scene.won :is(.cta,.sub,.win-rules),.cor-test #screen .platinum-scene.lost .lose-actions :is(.lb1,.lb2){left:calc(50% - 156px)}
 .cor-test #screen .platinum-scene.won .cta,.cor-test #screen .platinum-scene.lost .lose-actions .lb1{top:auto;bottom:calc(58px + var(--safe-bottom,0px))}
 .cor-test #screen .platinum-scene.won .win-rules,.cor-test #screen .platinum-scene.lost .lose-actions .lb2{top:auto;bottom:calc(20px + var(--safe-bottom,0px))}
-.cor-test #screen .platinum-scene .sbar{visibility:hidden}
 .cor-test #screen .platinum-scene canvas{touch-action:none}
 @keyframes sheet-arrive{from{transform:translateY(calc(100% + 20px))}to{transform:translateY(0)}}
 @keyframes veil-arrive{from{opacity:0}to{opacity:1}}
@@ -56,6 +74,16 @@
 
 .cor-test #screen .platinum-scene.won .sub{top:calc(var(--result-heading-top) + 52px)}
 .cor-test #screen .platinum-scene:not(.won):not(.lost) .stage{margin-top:var(--scratch-gap)}
+.cor-test #screen :is(.campaign-success-footer,.campaign-listing-sheet>footer,.reward-sheet-layout>footer,.android-share-panel){padding-bottom:var(--safe-bottom)}
+.cor-test #screen .od-bottom{width:100%;height:calc(54px + var(--safe-bottom));padding-bottom:var(--safe-bottom)}
+.cor-test #screen .win-design-background{left:calc(50% - 180px);right:auto;width:360px}
+.cor-test #screen .cd-art{left:calc(50% - 112px)}
+.cor-test #screen .wl-art{left:calc(50% - 180px)}
+
+@media (min-width:601px),(orientation:landscape){
+  .cor-test #screen .shopping-listing .sl-grid{grid-template-columns:repeat(auto-fit,minmax(158px,1fr))}
+  .cor-test #screen .sl-bottom nav,.cor-test #screen .od-bottom nav{width:100%;justify-content:space-around}
+}
 
 .cor-test #cor-pick .motion-choice{display:flex;align-items:center;gap:12px;font:500 15px/20px Inter,sans-serif}
 .cor-test .motion-choice input{width:20px;height:20px;flex:none}

@@ -1,6 +1,8 @@
 // Continues the 2026-10-08 local prototype; Figma source IDs are retained on rebuilt screens.
 const entryParams = new URLSearchParams(location.search);
 const scratchPreview = entryParams.get('preview') === 'scratch';
+const entryScenario = (entryParams.get('s') || location.hash.slice(1)).toLowerCase();
+const mobileTest = scratchPreview || innerWidth <= 600 || ['win', 'lose', 'test'].includes(entryScenario);
 const $=s=>document.querySelector(s),M=DrawModel,key=scratchPreview?'uzum-scratch-preview-v1':'uzum-scratch-demo-v1';
 let listingReturn=null,onboardingStep=0,hasCard=true,welcomeShown=false;
 let chosenOutcome='win',record,busy=false,timers=[],screen='cart',storageAvailable=true,scene=null,replaying=false,closeShare=null,clearOrderConfetti=null;
@@ -8,12 +10,16 @@ const scratchOptionKey='uzum-scratch-options-v2';
 const scratchDefaults={layer:'silver',coinGlow:'on',glowStyle:'beam',count:'static',note:'inside',reveal:'zoom',glint:'on',flecks:'on',thr:.6};
 const scratchChoices={layer:['silver','frostSilver','frostMark'],coinGlow:['on','off'],glowStyle:['beam','warm','none'],count:['static','live'],note:['inside'],reveal:['zoom','flash'],glint:['on','off'],flecks:['on','off']};
 function validScratchOptions(value={}){const next={...scratchDefaults};for(const [k,choices] of Object.entries(scratchChoices))if(choices.includes(value?.[k]))next[k]=value[k];if(Number.isFinite(value?.thr)&&value.thr>=.2&&value.thr<=.95)next.thr=value.thr;return next;}
-let scratchOptions={...scratchDefaults};try{scratchOptions=validScratchOptions(JSON.parse(localStorage.getItem(scratchOptionKey)))}catch{}
+let scratchOptions = {...scratchDefaults};
+// Research sessions always start with the approved foil, particles and reveal.
+if (!mobileTest) {
+  try { scratchOptions = validScratchOptions(JSON.parse(localStorage.getItem(scratchOptionKey))); } catch {}
+}
 
 const format=n=>new Intl.NumberFormat('ru-RU').format(n);
 const money=()=>format(record.amount)+' сум';
 let researcherMotion = false;
-const reduced=()=>$('#motion').checked || (!researcherMotion && matchMedia('(prefers-reduced-motion: reduce)').matches);
+const reduced=()=>(!mobileTest && $('#motion').checked) || (!researcherMotion && matchMedia('(prefers-reduced-motion: reduce)').matches);
 const img=(file,alt='',cls='')=>`<img src="${prototypeImage(file)}" alt="${alt}"${cls?` class="${cls}"`:''}>`;
 const primary=(text,id,secondary=false)=>`<button class="${secondary?'secondary':'primary'}" id="${id}">${text}</button>`;
 const home='<div class="android-system-nav" aria-hidden="true"><span>◁</span><span>○</span><span>□</span></div>';
@@ -223,8 +229,7 @@ document.querySelectorAll('#scratch-settings .seg').forEach(group=>group.addEven
 $('#ps-thr').oninput=()=>{scratchOptions.thr=Number($('#ps-thr').value)/100;saveScratchOptions();syncScratchSettings();scene?.update({thr:scratchOptions.thr});};
 
 try{const saved=JSON.parse(localStorage.getItem(key));record=M.restore(saved)||M.create();}catch{record=M.create();storageAvailable=false;}
-const entryScenario = (entryParams.get('s') || location.hash.slice(1)).toLowerCase();
-const mobileTest = scratchPreview || innerWidth <= 600 || ['win', 'lose', 'test'].includes(entryScenario);
+
 if (!mobileTest) {const v=entryParams.get('view');if(v==='recipient')recipient();else if(v==='onboarding')onboarding();else if(v==='listing')listing(homeScreen);else record.status==='unpaid'?homeScreen():order();}
 
 // Review annotations reuse the exact demo state and screens.
@@ -259,8 +264,8 @@ window.prototypeDemo={
  const css=document.createElement('style');css.textContent=`
  html,body.cor-test{margin:0;height:100%;overflow:hidden;background:#fff;overscroll-behavior:none;touch-action:manipulation;-webkit-text-size-adjust:100%}
  body.cor-test>*:not(#cor-stage):not(#cor-pick):not(script):not(style){display:none!important}
- #cor-stage{position:fixed;inset:0;overflow:hidden;background:#fff}
- body.cor-test #cor-stage .phone{position:absolute;left:0;top:0;margin:0;transform-origin:0 0;border-radius:0!important;box-shadow:none!important;max-width:none}
+ #cor-stage{position:fixed;inset:0;box-sizing:border-box;overflow:hidden}
+ body.cor-test #cor-stage .phone{position:absolute;left:0;top:0;margin:0;transform-origin:0 0;border:0;border-radius:0!important;box-shadow:none!important;max-width:none;background:inherit}
  body.cor-test #android-device-status,body.cor-test #android-device-nav,body.cor-test .proto-hint{display:none!important}
  body.cor-test .home-promo-pulse::after,body.cor-test .sl-cart-pulse::before{display:none!important}
  body.cor-test *{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
@@ -276,38 +281,62 @@ window.prototypeDemo={
  #cor-pick small{margin-top:20px;font:400 14px/20px Inter,sans-serif;color:#9a9a9a}`;
  document.head.appendChild(css);
  const stage=document.createElement('div');stage.id='cor-stage';document.body.appendChild(stage);stage.appendChild(phone);
- // Keep the 360-unit design grid, then lay out its height in the visible viewport.
+ // Size the app surface to the viewport. Only the content uses the source design's units.
  const viewport = window.visualViewport;
  function fit() {
-   const width = viewport?.width || innerWidth;
-   const height = viewport?.height || innerHeight;
-   const availableWidth = width > height ? Math.min(width, height * .72) : width;
-   const scale = Math.min(availableWidth, 500) / 360;
+   const width = stage.clientWidth;
+   const height = stage.clientHeight;
+   if (!width || !height) return;
    const insets = getComputedStyle(stage);
-   const safeTop = parseFloat(insets.paddingTop) || 0;
-   const header = 32;
-   const logicalHeight = (height - safeTop) / scale + header;
-   stage.style.width = width + 'px';
-   stage.style.height = height + 'px';
-   phone.style.height = logicalHeight + 'px';
-   const headingTop = Math.max(62, Math.min(104, logicalHeight * .115));
-   const cardTop = headingTop + 115;
-   const safeBottom = (parseFloat(insets.paddingBottom) || 0) / scale;
-   phone.style.setProperty('--safe-bottom',safeBottom+'px');
+   const insetTop = parseFloat(insets.paddingTop) || 0;
+   const insetBottom = parseFloat(insets.paddingBottom) || 0;
+   const availableHeight = height - insetTop - insetBottom;
+   const portraitPhone = width <= 600 && height >= width;
+   const scale = portraitPhone ? width / 360 : Math.min(width / 360, availableHeight / 630, 1.5);
+   const safeTop = insetTop / scale;
+   const safeBottom = insetBottom / scale;
+   const contentHeight = availableHeight / scale;
+   const logicalWidth = width / scale;
+   phone.style.width = logicalWidth + 'px';
+   phone.style.height = height / scale + 'px';
+   phone.style.transform = `scale(${scale})`;
+   phone.style.setProperty('--safe-top', safeTop + 'px');
+   phone.style.setProperty('--safe-bottom', safeBottom + 'px');
+   phone.style.setProperty('--safe-left', (parseFloat(insets.paddingLeft) || 0) / scale + 'px');
+   phone.style.setProperty('--safe-right', (parseFloat(insets.paddingRight) || 0) / scale + 'px');
+   // Legacy retail artwork includes a 32-unit simulated status bar. Clip only that artwork.
+   phone.style.setProperty('--retail-origin', (safeTop - 32) + 'px');
+   phone.style.setProperty('--home-zoom', logicalWidth / 360);
+   const headingTop = safeTop + Math.max(52, Math.min(90, contentHeight * .105));
+   const cardTop = headingTop + 108;
    phone.style.setProperty('--result-heading-top', headingTop + 'px');
    phone.style.setProperty('--result-card-top', cardTop + 'px');
-   phone.style.setProperty('--result-scale', Math.min(1, (logicalHeight - cardTop - 120 - safeBottom) / 368));
-   phone.style.setProperty('--scratch-gap', Math.max(12, Math.min(40, (logicalHeight - 580) / 4)) + 'px');
-   phone.style.setProperty('--ticket-scale', Math.min(1, Math.max(.50, (logicalHeight - 250) / 420)));
-   phone.style.transform = `translate(${(width - 360 * scale) / 2}px, ${safeTop - header * scale}px) scale(${scale})`;
+   phone.style.setProperty('--result-scale', Math.max(.3, Math.min(1, (safeTop + contentHeight - cardTop - 112) / 368)));
+   phone.style.setProperty('--scratch-gap', Math.max(10, Math.min(40, (contentHeight - 548) / 4)) + 'px');
+   phone.style.setProperty('--ticket-scale', Math.min(1, Math.max(.44, (contentHeight - 218) / 420)));
  }
  window.addEventListener('resize', fit);
  viewport?.addEventListener('resize', fit);
+ const sizeObserver = new ResizeObserver(fit);
+ sizeObserver.observe(stage);
  fit();
+ const theme = document.querySelector('meta[name=theme-color]');
+ const appScreen = phone.querySelector('#screen');
+ function syncTheme() {
+   const color = getComputedStyle(stage).getPropertyValue('--app-surface').trim();
+   if (color && theme.content !== color) {
+     theme.content = color;
+     document.documentElement.style.backgroundColor = color;
+   }
+ }
+ const surfaces = new MutationObserver(syncTheme);
+ surfaces.observe(appScreen,{childList:true});
  const pick=document.createElement('div');pick.id='cor-pick';pick.setAttribute('aria-label','Выбор сценария');
  pick.innerHTML='<h1>Коридорный тест</h1><p>Выберите сценарий и&nbsp;передайте телефон. Начнётся с&nbsp;главной.</p><button type="button" data-o="win">С&nbsp;выигрышем</button><button type="button" data-o="lose">Без выигрыша</button><small>Вернуться к&nbsp;выбору: удерживать левый верхний угол экрана 1,5&nbsp;секунды.</small>';
  document.body.appendChild(pick);stage.inert=true;
- const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+ surfaces.observe(pick,{attributes:true,attributeFilter:['hidden']});
+ syncTheme();
+ const standalone = navigator.standalone === true || matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches;
  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
  const preparing = entryParams.get('app') === '1';
  const systemReducesMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -316,14 +345,25 @@ window.prototypeDemo={
    label.className = 'motion-choice';
    label.innerHTML = '<input type="checkbox"> Включить полную анимацию розыгрыша для этого теста';
    const checkbox = label.querySelector('input');
-   checkbox.addEventListener('change', () => {researcherMotion = checkbox.checked;});
+   checkbox.addEventListener('change', () => {
+     researcherMotion = checkbox.checked;
+     document.documentElement.classList.toggle('research-motion', researcherMotion);
+   });
    pick.insertBefore(label, pick.querySelector('button'));
  }
- if (preparing && ios && !standalone) {
-   const note = document.createElement('p');
-   note.className = 'install-help';
-   note.textContent = 'Чтобы убрать панель браузера, откройте ссылку в Safari. Нажмите «Поделиться» → «На экран Домой», включите «Открывать как веб-приложение» и нажмите «Добавить». Откройте прототип с появившейся иконки.';
-   pick.querySelector('h1').after(note);
+ // An iPhone browser tab and an installed web app are distinct launch contexts.
+ // Keep device setup out of the participant's session once launched from Home.
+ if (preparing && ios && !standalone && !scratchPreview) {
+   const setup = document.createElement('section');
+   setup.id = 'cor-install';
+   setup.setAttribute('aria-labelledby', 'install-title');
+   setup.innerHTML = '<img src="icon-180.png" width="64" height="64" alt=""><h1 id="install-title">Открыть без рамок</h1><p>Перед первым тестом добавьте прототип на экран «Домой» этого iPhone.</p><ol><li>Откройте эту страницу в Safari. Из Telegram это можно сделать через меню браузера.</li><li>Нажмите «Поделиться» → «На экран „Домой“».</li><li>Включите «Открыть как веб-приложение», если есть такой переключатель, и нажмите «Добавить».</li></ol><p>Запускайте тест с иконки <strong>Uzum Market</strong>. Панель Safari исчезнет.</p><button type="button">Посмотреть в браузере</button>';
+   for (const child of pick.children) child.hidden = true;
+   pick.appendChild(setup);
+   setup.querySelector('button').addEventListener('click', () => {
+     setup.remove();
+     for (const child of pick.children) child.hidden = false;
+   });
  }
  function start(o){
    pick.hidden=true;stage.inert=false;

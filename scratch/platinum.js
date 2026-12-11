@@ -7,7 +7,7 @@ let cctx;
 const coinImage=new Image();coinImage.src='uzum-coin.webp';
 function renderCoin(t){
  if(!coinImage.complete||!coinImage.naturalWidth)return;
- const S=120,C=60,idle=!touched&&!reduced;
+ const S=120,C=60,idle=!down&&!sweeping&&!reduced;
  const rz=idle?Math.sin(t/1100)*.06:tilt*.006,bob=idle?Math.sin(t/900)*2.5:0;
  cctx.setTransform(DPR,0,0,DPR,0,0);cctx.clearRect(0,0,S,S);cctx.translate(C,C+bob);cctx.rotate(rz);
  // The approved PNG includes transparent padding; scale the whole coin and logo together.
@@ -121,7 +121,7 @@ function drawGlint(t){
   [[0,'rgba(255,255,255,0)'],[.3,'rgba(150,120,255,1)'],[.42,'rgba(110,225,255,1)'],[.52,'rgba(255,255,255,1)'],[.62,'rgba(255,160,225,1)'],[.75,'rgba(170,140,255,1)'],[1,'rgba(255,255,255,0)']].forEach(s=>ig.addColorStop(s[0],s[1]));
   coat.fillStyle=ig;coat.globalCompositeOperation='overlay';coat.fillRect(0,0,W,H);coat.restore();
  }
- if(opt.glint!=='on'||touched||reduced)return;
+ if(opt.glint!=='on'||down||sweeping||reduced)return;
  const period=3000,p=((t-t0)%period)/period;if(p>.5)return;
  const k=p/.5,ease=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,x=-W*.8+ease*W*2.6;
  coat.save();coat.setTransform(DPR,0,0,DPR,0,0);coat.globalCompositeOperation='source-atop';
@@ -143,9 +143,17 @@ function frame(t){
  // светящиеся пылинки в воздухе
  boost*=.985;fx.globalCompositeOperation=revealed?'source-over':'lighter';
  const SW=screen.clientWidth,SH=screen.clientHeight,lm=screen.classList.contains('light');
- for(const m of motes){if(!reduced){const speed=revealed?(isLose?.5:.8):1.2;m.x+=m.vx*dt*speed;m.y+=m.vy*dt*speed;m.ph+=(revealed?(isLose?.006:.009):.014)*dt;/* после выигрыша пылинки чуть быстрее, чтобы движение было заметно сразу */}
+ for(const m of motes){
+  if(!reduced){
+   const speed=revealed?(isLose?.5:.8):1.2;
+   m.x+=m.vx*dt*speed*(1+boost*3);
+   m.y+=m.vy*dt*speed*(1+boost*6);
+   m.ph+=.03*dt;
+  }
   if(m.y<-20){m.y=SH+20;m.x=rnd(0,SW)}if(m.x<-20)m.x=SW+20;if(m.x>SW+20)m.x=-20;
-  const a=(revealed?.38+.12*Math.sin(m.ph):.6+.2*Math.sin(m.ph))*m.a,R=m.r*(revealed?7:6);fx.globalAlpha=Math.max(0,a);fx.drawImage(!revealed?coinSprites[m.c]:sprites[lm?4:m.c],m.x-R,m.y-R,R*2,R*2)}
+  const a=(revealed?.38+.32*Math.sin(m.ph):.45+.55*Math.sin(m.ph))*m.a,R=m.r*(revealed?7:6);
+  fx.globalAlpha=Math.max(0,a);fx.drawImage(!revealed?coinSprites[m.c]:sprites[lm?4:m.c],m.x-R,m.y-R,R*2,R*2);
+ }
  // искры
  sparks=sparks.filter(p=>p.life>0);
  for(const p of sparks){p.vy+=p.g;p.x+=p.vx;p.y+=p.vy;p.vx*=.97;p.vy*=.97;p.life--;
@@ -164,7 +172,11 @@ function rects(){return [sc.getBoundingClientRect(),screen.getBoundingClientRect
 function local(e){const [r,s]=rects();return {x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height,sx:(e.clientX-s.left)*screen.clientWidth/s.width,sy:(e.clientY-s.top)*screen.clientHeight/s.height}}
 const cglow=find('cglow');let coinX=0,coinY=0;
 function placeCoin(sx,sy){coinX=sx;coinY=sy;coin.style.left=sx+'px';coin.style.top=sy+'px';cglow.style.left=sx+'px';cglow.style.top=(sy-14)+'px'}
-function cardOrigin(){const [r,s]=rects();return {x:(r.left-s.left)*screen.clientWidth/s.width,y:(r.top-s.top)*screen.clientHeight/s.height}}
+function toScreen(x,y){
+ const [card,viewport]=rects();
+ return {sx:(card.left-viewport.left+x*card.width/W)*screen.clientWidth/viewport.width,
+         sy:(card.top-viewport.top+y*card.height/H)*screen.clientHeight/viewport.height};
+}
 function restCoin(){const p=toScreen(W-74,H*.5);placeCoin(p.sx,p.sy)}
 // иней: каждый проход снимает часть, края мягкие
 const frost=find('frost');let fmC=null,fmX=null,fmT=0,frostCarry=0;
@@ -206,12 +218,12 @@ function erase(a,b){
   const now=performance.now();if(now-fmT>40){fmT=now;updateFrostMask()}return}
  mask.strokeStyle='#000';mask.lineCap=mask.lineJoin='round';mask.lineWidth=rad*2;
  mask.beginPath();mask.moveTo(a.x,a.y);mask.lineTo(b.x+.01,b.y);mask.stroke();
- if(opt.flecks==='on'&&!reduced){const dx=b.x-a.x,dy=b.y-a.y,{x:ox,y:oy}=cardOrigin();
+ if(opt.flecks==='on'&&!reduced){const dx=b.x-a.x,dy=b.y-a.y,{sx,sy}=toScreen(b.x,b.y);
   const n=Math.min(5,1+Math.floor(Math.hypot(dx,dy)/7)),cols=opt.coat==='silver'?['#f6f6f8','#a7a8b0','#ffffff','#7c7d86']:opt.coat==='holo'?['#C9B4FF','#8FD0FF','#FFB8EC','#ffffff']:['#A88CFF','#3E12C9','#ffffff','#6A3BF2'];
-  for(let i=0;i<n;i++)parts.push({x:b.x+ox+rnd(-rad*.7,rad*.7),y:b.y+oy+rnd(-rad*.5,rad*.5),vx:dx*.22+rnd(-1.6,1.6),vy:dy*.12+rnd(-2.6,-.2),g:.34,
+  for(let i=0;i<n;i++)parts.push({x:sx+rnd(-rad*.7,rad*.7),y:sy+rnd(-rad*.5,rad*.5),vx:dx*.22+rnd(-1.6,1.6),vy:dy*.12+rnd(-2.6,-.2),g:.34,
    s:rnd(2,5.5),rot:rnd(0,6),vr:rnd(-.3,.3),life:rnd(32,58),c:cols[i%4]});
   const k=Math.min(3,Math.floor(Math.hypot(dx,dy)/10)+(Math.random()<.5?1:0));
-  for(let i=0;i<k;i++)spark(b.x+ox+rnd(-rad*.8,rad*.8),b.y+oy+rnd(-rad*.6,rad*.6),dx*.15+rnd(-2.5,2.5),rnd(-3.5,-.5),.06,rnd(1,2.2),rnd(18,34),Math.random()<.5?0:1)}
+  for(let i=0;i<k;i++)spark(sx+rnd(-rad*.8,rad*.8),sy+rnd(-rad*.6,rad*.6),dx*.15+rnd(-2.5,2.5),rnd(-3.5,-.5),.06,rnd(1,2.2),rnd(18,34),Math.random()<.5?0:1)}
 }
 // спрайты свечения: 0 золото, 1 сирень, 2 белый, 3 розовый
 // все частицы белые, отличаются только ореолом: от плотной искры до мягкого облачка света
@@ -227,7 +239,7 @@ const coinSprites=sprites.slice(0,4).map(()=>{const s=document.createElement('ca
  x.fillStyle=g;x.fillRect(0,0,64,64);sprites.push(s)})();
 sprites.push(coinSprites[0]);
 let sparks=[],boost=0;
-const motes=Array.from({length:reduced?14:42},()=>({x:rnd(0,360),y:rnd(0,780),r:rnd(.8,2.6),vx:rnd(-.12,.12),vy:-rnd(.12,.45),ph:rnd(0,6.28),a:rnd(.35,.9),c:[0,1,1,2,3][Math.floor(rnd(0,5))]}));
+const motes=Array.from({length:reduced?14:42},()=>({x:rnd(0,fxC.clientWidth),y:rnd(0,fxC.clientHeight),r:rnd(.8,2.6),vx:rnd(-.12,.12),vy:-rnd(.12,.45),ph:rnd(0,6.28),a:rnd(.35,.9),c:[0,1,1,2,3][Math.floor(rnd(0,5))]}));
 function spark(x,y,vx,vy,g,r,life,c){if(!reduced)sparks.push({x,y,vx,vy,g,r,life,max:life,c})}
 function dustBurst(){if(reduced)return;
  const stage=root.querySelector('.stage'),rect=stage.getBoundingClientRect(),viewport=screen.getBoundingClientRect();
@@ -283,7 +295,19 @@ function flashReveal(){beginResult();if(!config.recipient)find('title').textCont
 function countUp(el,to,suf,dur,from){from=from||0;if(reduced){el.textContent=to.toLocaleString('ru-RU')+suf;return}
  const t0=performance.now();const generation=countGeneration;const step=t=>{if(disposed||!revealed||generation!==countGeneration)return;const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,4);
   el.textContent=Math.round(from+(to-from)*e).toLocaleString('ru-RU').replace(/ /g,' ')+suf;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
-function reveal(){if(disposed||revealed)return;if(isLose)return loseResult(true);if(reduced)return showResult();if(opt.reveal==='flash')return flashReveal();beginResult();screen.classList.add('won');
+// The result layout moves the ticket nearer the headline. Animate that move from its actual mobile position.
+function placeResult(outcome,animate){
+ const stage=root.querySelector('.stage');
+ const before=stage.getBoundingClientRect();
+ screen.classList.add(outcome);
+ if(!animate||reduced||!stage.animate)return;
+ const after=stage.getBoundingClientRect(),viewport=screen.getBoundingClientRect();
+ if(!viewport.width||!viewport.height)return;
+ const dx=(before.left+before.width/2-after.left-after.width/2)*screen.clientWidth/viewport.width;
+ const dy=(before.top-after.top)*screen.clientHeight/viewport.height;
+ stage.animate([{translate:dx+'px '+dy+'px'},{translate:'0px 0px'}],{duration:650,easing:'cubic-bezier(.22,.72,.23,1)'});
+}
+function reveal(){if(disposed||revealed)return;if(isLose)return loseResult(true);if(reduced)return showResult();if(opt.reveal==='flash')return flashReveal();beginResult();placeResult('won',true);
  const pv=root.querySelector('.sc>.prize .pcard .v'),ps=root.querySelector('.sc>.prize .pcard .s');
  pv.textContent='0%';ps.textContent=config.recipient||'0 сум';
  winTimers.push(setTimeout(()=>countUp(pv,100,'%',1600),350));
@@ -301,36 +325,52 @@ stEl.textContent='открыто';haptic('успех',[10,40,20]);barFill.style.
  emit(9,500);emit(6,1300);emit(5,2200);
 }
 let measT=0;
-let activePointer=null,gestureMoved=false,gestureOrigin=null,gestureReach=0;
+let activePointer=null;
 function pointerStart(e){
- if(disposed||revealed||activePointer!==null||e.button!==0)return;
- e.preventDefault();activePointer=e.pointerId;gestureMoved=false;gestureReach=0;sc.setPointerCapture(e.pointerId);down=true;
- if(!touched){touched=true;screen.classList.add('touched');sc.classList.remove('rest');stEl.textContent='стирают';coin.classList.remove('idle');haptic('старт',6)}
- const p=local(e);prev={x:p.x,y:Math.max(0,p.y-COIN_UP)};gestureOrigin=prev;placeCoin(p.sx,p.sy-COIN_UP);
+ if(disposed||revealed||sweeping||activePointer!==null||e.button!==0)return;
+ e.preventDefault();
+ activePointer=e.pointerId;
+ sc.setPointerCapture(e.pointerId);
+ down=true;
+ screen.classList.add('scratching','touched');
+ sc.classList.remove('rest');
+ coin.classList.remove('idle');
+ if(!touched){touched=true;stEl.textContent='стирают';haptic('старт',6)}
+ const p=local(e);
+ prev=p;
+ // The lower rim of the coin meets the finger. The mask and flakes use that same contact point.
+ placeCoin(p.sx,p.sy-COIN_UP);
+ erase(p,p);
 }
 function pointerMove(e){
- if(disposed||revealed)return;
+ if(disposed||revealed||sweeping)return;
+ if(activePointer===null){
+  if(e.pointerType==='mouse'){const p=local(e);placeCoin(p.sx,p.sy-COIN_UP);}
+  return;
+ }
+ if(e.pointerId!==activePointer)return;
+ e.preventDefault();
  const p=local(e);
- if(activePointer===null){if(e.pointerType==='mouse')placeCoin(p.sx,p.sy-COIN_UP);return;}
- if(e.pointerId!==activePointer||!down)return;
- e.preventDefault();const c={x:p.x,y:Math.max(0,p.y-COIN_UP)};
- if(!gestureMoved&&Math.hypot(c.x-prev.x,c.y-prev.y)<8)return;
- gestureMoved=true;gestureReach=Math.max(gestureReach,Math.hypot(c.x-gestureOrigin.x,c.y-gestureOrigin.y));
- tilt=Math.max(-10,Math.min(10,tilt+(c.x-prev.x)*.3));placeCoin(p.sx,p.sy-COIN_UP);erase(prev,c);prev=c;
- if(opt.reveal==='flash'&&!reduced){const p=cardOrigin();spark(c.x+p.x,c.y+p.y,0,-1,-.01,1.5,45,2)}
- const now=performance.now();if(now-measT>60){measT=now;if(measure(false)>=.3&&!revealed)reveal()}
+ if(p.x===prev.x&&p.y===prev.y)return;
+ tilt=Math.max(-18,Math.min(18,tilt+(p.x-prev.x)*.6));
+ placeCoin(p.sx,p.sy-COIN_UP);
+ erase(prev,p);
+ if(opt.reveal==='flash'&&!reduced)spark(p.sx,p.sy,0,-1,-.01,1.5,45,2);
+ prev=p;
+ const now=performance.now();
+ if(now-measT>60){measT=now;measure(false);}
 }
 function pointerEnd(e,completed){
  if(e.pointerId!==activePointer)return;
- // One deliberate stroke opens the demo after the user releases; taps and cancellations do not.
- const open=completed&&gestureMoved&&gestureReach>=40;
- activePointer=null;down=false;prev=null;measure(completed&&gestureMoved);
- if(open&&!revealed)reveal();
- else if(completed&&!gestureMoved&&!revealed)autoSweep();
- gestureMoved=false;gestureOrigin=null;gestureReach=0;
+ if(completed)pointerMove(e);
+ activePointer=null;
+ down=false;
+ prev=null;
+ screen.classList.remove('scratching');
+ measure(completed);
+ if(!revealed){sc.classList.add('rest');coin.classList.add('idle');}
 }
 let sweeping=false;
-function toScreen(x,y){const [r,s]=rects();return {sx:(r.left-s.left+x*r.width/W)*screen.clientWidth/s.width,sy:(r.top-s.top+y*r.height/H)*screen.clientHeight/s.height}}
 function autoSweep(){
  if(sweeping||revealed||disposed)return;sweeping=true;
  if(reduced){reveal();return}
@@ -340,16 +380,16 @@ function autoSweep(){
  const step=t=>{if(disposed||revealed){sweeping=false;return}
   const k=Math.min(1,(t-t0)/dur);let dist=k*total,i=0;while(i<seg.length-1&&dist>seg[i]){dist-=seg[i];i++}
   const f=Math.min(1,dist/seg[i]),c={x:pts[i].x+(pts[i+1].x-pts[i].x)*f,y:pts[i].y+(pts[i+1].y-pts[i].y)*f};
-  erase(last,c);last=c;const q=toScreen(c.x,c.y);placeCoin(q.sx,q.sy);
+  erase(last,c);last=c;const q=toScreen(c.x,c.y);placeCoin(q.sx,q.sy-COIN_UP);
   if(k<1)requestAnimationFrame(step);else{measure(false);sweeping=false;reveal()}};
  requestAnimationFrame(step)}
 sc.addEventListener('pointerdown',pointerStart,{signal});sc.addEventListener('pointermove',pointerMove,{signal});
 sc.addEventListener('pointerup',e=>pointerEnd(e,true),{signal});sc.addEventListener('pointercancel',e=>pointerEnd(e,false),{signal});sc.addEventListener('lostpointercapture',e=>pointerEnd(e,false),{signal});
-sc.addEventListener('pointerleave',()=>{if(!down&&!revealed){restCoin();if(!touched)coin.classList.add('idle')}},{signal});
+sc.addEventListener('pointerleave',()=>{if(!down&&!revealed){restCoin();coin.classList.add('idle')}},{signal});
 
-function reset(){find('close').hidden=false;countGeneration++;gestureMoved=false;activePointer=null;down=false;frostCarry=0;revealed=false;touched=false;lastTick=0;parts=[];sparks=[];prev=null;tilt=0;boost=0;
+function reset(){find('close').hidden=false;countGeneration++;sweeping=false;activePointer=null;down=false;frostCarry=0;revealed=false;touched=false;lastTick=0;parts=[];sparks=[];prev=null;tilt=0;boost=0;
  winTimers.forEach(clearTimeout);winTimers=[];coatC.style.opacity='';frost.style.opacity='';coin.style.opacity='';sc.classList.remove('zoom','float','reveal-pop');screen.classList.remove('flashmode','flashing','flashpeak','light','boom');root.querySelector('.wbig').textContent='0%';root.querySelector('.wt').textContent='0 сум';sc.classList.add('rest');
- mask.clearRect(0,0,W,H);screen.classList.remove('won','lost','touched','settled');find('lose-actions').hidden=true;find('win-rules').hidden=true;find('win-rules').disabled=true;screen.dataset.rev=opt.reveal;screen.dataset.layer=opt.layer;screen.dataset.note=opt.note;screen.dataset.glow=opt.glowStyle||'beam';screen.dataset.cglow=opt.coinGlow;root.querySelector('.cta').disabled=true;root.querySelector('.cta').setAttribute('aria-hidden','true');root.querySelector('.wcard').setAttribute('aria-hidden','true');find('claim').disabled=true;root.querySelector('.sc>.prize').setAttribute('aria-hidden','true');find('open').hidden=false;
+ mask.clearRect(0,0,W,H);screen.classList.remove('won','lost','touched','scratching','settled');find('lose-actions').hidden=true;find('win-rules').hidden=true;find('win-rules').disabled=true;screen.dataset.rev=opt.reveal;screen.dataset.layer=opt.layer;screen.dataset.note=opt.note;screen.dataset.glow=opt.glowStyle||'beam';screen.dataset.cglow=opt.coinGlow;root.querySelector('.cta').disabled=true;root.querySelector('.cta').setAttribute('aria-hidden','true');root.querySelector('.wcard').setAttribute('aria-hidden','true');find('claim').disabled=true;root.querySelector('.sc>.prize').setAttribute('aria-hidden','true');find('open').hidden=false;
  root.querySelectorAll('.sc>.prize .pcard .v').forEach(e=>e.textContent=opt.count!=='static'?'0%':'100%');
  root.querySelectorAll('.sc>.prize .pcard .s').forEach(e=>e.textContent=formatAmount());
  screen.dataset.frost=opt.layer==='silver'?'off':'on';
@@ -372,7 +412,7 @@ function beginResult(){
  config.onReveal?.();winTimers.push(setTimeout(()=>config.onSettled?.(),reduced?0:(opt.reveal==='flash'?4400:2400)));
 }
 function loseResult(animate=false){
- beginResult();screen.classList.add('lost');if(!animate||reduced)screen.classList.add('settled');sc.classList.remove('rest');parts=[];sparks=[];boost=0;
+ beginResult();placeResult('lost',animate);if(!animate||reduced)screen.classList.add('settled');sc.classList.remove('rest');boost=0;
  find('title').innerHTML='Повезет<br>в другой раз!';find('sub').textContent='Платите картой Uzum и участвуйте снова';stEl.textContent='открыто';barFill.style.width='100%';
  coatC.style.opacity='0';frost.style.opacity='0';coin.style.opacity='0';if(animate)haptic('готово',8);
 }
@@ -405,7 +445,7 @@ if(!isLose&&!reduced)winDust();
 if(config.revealed){showResult();config.onSettled?.();}
 raf=requestAnimationFrame(frame);
 (find('close').hidden?find('win-rules'):find('close')).focus({preventScroll:true});
-return {reveal,isRevealed:()=>revealed,/* получатель ссылки: монета сама стирает слой, как при нажатии на карту */play(){if(disposed||revealed)return;touched=true;screen.classList.add('touched');sc.classList.remove('rest');coin.classList.remove('idle');autoSweep()},update(patch){
+return {reveal,isRevealed:()=>revealed,/* The referral animation has its own scripted coin pass. */play(){if(disposed||revealed)return;touched=true;screen.classList.add('touched');sc.classList.remove('rest');coin.classList.remove('idle');autoSweep()},update(patch){
  Object.assign(opt,patch);screen.dataset.note=opt.note;screen.dataset.glow=opt.glowStyle||'beam';screen.dataset.cglow=opt.coinGlow;barMark.style.left=(opt.thr*100)+'%';
  if('layer' in patch||'count' in patch||'reveal' in patch){const wasRevealed=revealed;reset();if(wasRevealed)showResult();}
 },destroy(){disposed=true;countGeneration++;controller.abort();cancelAnimationFrame(raf);winTimers.forEach(clearTimeout);}};
@@ -416,14 +456,14 @@ return {reveal,isRevealed:()=>revealed,/* получатель ссылки: м�
 // Цифра пишется в текст сразу, анимация только поверх: если браузер не проиграет анимацию, отсчёт всё равно виден.
 (()=>{
  const deadlines=new WeakMap();
- const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const reduced=slot=>slot.closest('.platinum-scene')?.classList.contains('ps-reduced');
  const pad=n=>String(n).padStart(2,'0');
  function set(slot,ch){
   let cur=slot.querySelector('.cur');
   if(!cur){slot.textContent='';cur=document.createElement('span');cur.className='cur';cur.textContent=ch;slot.appendChild(cur);return}
   if(cur.textContent===ch)return;
   const prev=cur.textContent;cur.textContent=ch;
-  if(reduced()||!cur.animate)return;
+  if(reduced(slot)||!cur.animate)return;
   const g=document.createElement('span');g.className='ghost';g.textContent=prev;slot.appendChild(g);
   const a=g.animate([{opacity:1},{opacity:0}],{duration:100,easing:'cubic-bezier(.3,0,1,1)',fill:'forwards'});
   const kill=()=>g.remove();a.onfinish=kill;setTimeout(kill,300);

@@ -54,7 +54,7 @@ body.demo-shell .platinum-scene.lost .sub{font:var(--market-type-body-l-regular)
 body.demo-shell .phone .platinum-scene.lost h2.title{position:absolute;left:15px;top:104px;width:330px;margin:0!important;min-height:0!important;text-align:center;white-space:normal;z-index:3}
 body.demo-shell .platinum-scene.lost .sub{display:none!important}
 body.demo-shell .platinum-scene.lost .stage{position:absolute;left:29.85px;top:224px;width:300.3px;height:367.5px;margin:0!important;transform:none!important;perspective:none;opacity:1;transition:none}
-body.demo-shell .platinum-scene.lost .sc{width:100%;height:100%;border-radius:33.6px;transform:none!important;box-shadow:none;animation:win-card-reveal 700ms cubic-bezier(.2,0,0,1) both}
+body.demo-shell .platinum-scene.lost .sc{width:100%;height:100%;border-radius:33.6px;transform:none;box-shadow:none}
 body.demo-shell .platinum-scene.lost.settled .sc{animation:none}
 body.demo-shell .platinum-scene.lost .prize{padding:0;border-radius:33.6px;background:linear-gradient(139.855deg,#f8f6ff 0%,#dcd5f1 22%,#f5f2ff 40%,#ccc3ea 62%,#efebfc 80%,#d5cbf0 100%)}
 .platinum-scene.lost .prize::before{opacity:1;background:linear-gradient(120deg,rgba(255,170,230,.26) 0%,rgba(160,215,255,.26) 35%,rgba(200,170,255,.3) 65%,rgba(255,200,240,.22) 100%)}
@@ -118,10 +118,10 @@ body.demo-shell .phone .platinum-scene.lost .lose-prize .lt-stub span{writing-mo
 .platinum-scene.lost .lt-sparks{display:block}
 .platinum-scene .lt-sp{position:absolute;z-index:6;filter:drop-shadow(0 0 6px rgba(190,170,255,.9))}
 .platinum-scene.lost:not(.settled) .lt-sparks{animation:lose-fade .6s .2s both ease-out}
-.platinum-scene.lost :is(.coat,.frost){transition:none!important;opacity:0!important}
-body.demo-shell .platinum-scene.lost .sc{animation:lose-ticket-in 450ms cubic-bezier(.2,0,0,1) both}
+.platinum-scene.lost :is(.coat,.frost){transition:opacity .5s ease-out;opacity:0}
+body.demo-shell .platinum-scene.lost .sc{animation:lose-ticket-in 850ms cubic-bezier(.2,.7,.2,1) both}
 body.demo-shell .platinum-scene.lost.settled .sc{animation:none}
-@keyframes lose-ticket-in{from{transform:translateY(8px) scale(.98)}to{transform:none}}
+@keyframes lose-ticket-in{0%{transform:scale(.91) rotate(-2deg)}62%{transform:translateY(-6px) scale(1.025) rotate(.6deg)}100%{transform:none}}
 /* пыльца вокруг портрета, как у Wrapped */
 .platinum-scene .lose-prize .lt-dust{display:none}
 .platinum-scene.lost .lose-prize .lt-dust{display:block;position:absolute;inset:0;background:url(../assets/lose/dust.png) 0 0/100% 100% no-repeat;pointer-events:none}
@@ -129,7 +129,7 @@ body.demo-shell .platinum-scene.lost.settled .sc{animation:none}
 .platinum-scene.lost .lose-prize .lt-dust-glint{mix-blend-mode:screen;-webkit-mask:linear-gradient(115deg,transparent 35%,#000 48%,transparent 61%) 0 0/300% 100% no-repeat;mask:linear-gradient(115deg,transparent 35%,#000 48%,transparent 61%) 0 0/300% 100% no-repeat;animation:lt-glint 4.5s 1s ease-in-out infinite}
 @keyframes lt-twinkle{from{opacity:.75}to{opacity:1}}
 @keyframes lt-glint{0%{-webkit-mask-position:100% 0;mask-position:100% 0}60%,100%{-webkit-mask-position:0 0;mask-position:0 0}}
-@media (prefers-reduced-motion:reduce){.platinum-scene .lose-prize .lt-dust{animation:none!important}.platinum-scene .lose-prize .lt-dust-glint{display:none!important}}
+.platinum-scene.ps-reduced .lose-prize .lt-dust-glint{display:none!important}
 /* вырезы билета — настоящие, маской, без нарисованных кружков */
 .platinum-scene.lost .lose-prize .lt-n{display:none!important}
 body.demo-shell .platinum-scene.lost .sc{box-shadow:none!important;-webkit-mask:radial-gradient(circle at calc(100% - 48px) 0,transparent 10px,#000 10.5px) top/100% 51% no-repeat,radial-gradient(circle at calc(100% - 48px) 100%,transparent 10px,#000 10.5px) bottom/100% 51% no-repeat;mask:radial-gradient(circle at calc(100% - 48px) 0,transparent 10px,#000 10.5px) top/100% 51% no-repeat,radial-gradient(circle at calc(100% - 48px) 100%,transparent 10px,#000 10.5px) bottom/100% 51% no-repeat}
@@ -165,7 +165,7 @@ body.demo-shell .platinum-scene.won .pcard .d{color:rgba(244,241,255,.88)!import
 .platinum-scene.won .wn-dust.wn-glint{mix-blend-mode:screen;-webkit-mask:linear-gradient(115deg,transparent 35%,#000 48%,transparent 61%) 0 0/300% 100% no-repeat;mask:linear-gradient(115deg,transparent 35%,#000 48%,transparent 61%) 0 0/300% 100% no-repeat;animation:lt-glint 4.5s 1.2s ease-in-out infinite}
 .platinum-scene.won:not(.settled) .wn-dust:not(.wn-glint){animation:wn-dust-in 1.2s .2s both ease-out,lt-twinkle 3.2s 1.4s ease-in-out infinite alternate}
 @keyframes wn-dust-in{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.platinum-scene .wn-dust{animation:none!important}.platinum-scene .wn-glint{display:none!important}}
+.platinum-scene.ps-reduced .wn-glint{display:none!important}
 body.demo-shell .phone .platinum-scene .tk-stub span,body.demo-shell .phone .platinum-scene.lost .lose-prize .lt-stub span{color:rgba(236,230,255,.7)!important;-webkit-text-fill-color:rgba(236,230,255,.7)!important}
 /* ===== Сочнее, как у Wrapped: насыщенная голография, светлый корешок с чёрным текстом, непрозрачный текст ===== */
 body.demo-shell .platinum-scene .prize{background:linear-gradient(160deg,#ffcf7d 0%,#ff9fd0 16%,#b9a2ff 34%,#8c6bff 52%,#6236ef 74%,#3d1cb3 100%)!important}
@@ -245,12 +245,12 @@ body.demo-shell .platinum-scene.won .pcard .d{border-top-color:rgba(214,230,244,
 /* перфорация корешка: мелкие отверстия с бликом, вместо нарисованного пунктира */
 .platinum-scene .tk-stub,.platinum-scene.lost .lose-prize .lt-stub{background:radial-gradient(circle,rgba(32,12,92,.34) 1.1px,transparent 1.5px) 0 0/3px 7px repeat-y,radial-gradient(circle,rgba(255,255,255,.4) 1.1px,transparent 1.5px) 0 .7px/3px 7px repeat-y!important;background-position:-1.5px 0,-1.5px .7px!important;border-left:0!important}
 body.demo-shell .phone .platinum-scene .tk-stub span,body.demo-shell .phone .platinum-scene.lost .lose-prize .lt-stub span,.platinum-scene .tk-stub em,body.demo-shell .platinum-scene.lost .lose-prize .lt-stub em{color:#d6e6f4!important;-webkit-text-fill-color:#d6e6f4!important}
-body.demo-shell .platinum-scene.won .prize{background:
+body.demo-shell .platinum-scene[data-outcome="win"] .prize{background:
  radial-gradient(75% 30% at 10% 0%,rgba(246,214,140,1),rgba(246,214,140,0) 72%),
  radial-gradient(35% 45% at 0% 55%,rgba(140,212,255,.7),rgba(140,212,255,0) 70%),
  radial-gradient(70% 38% at 100% 100%,rgba(60,125,215,.7),rgba(60,125,215,0) 70%),
  linear-gradient(180deg,#b79cff 0%,#6a45e0 16%,#4a2fbf 38%,#4b33b5 62%,#5d4fd0 84%,#7468e0 100%)!important}
-body.demo-shell .platinum-scene.lost .prize{background:
+body.demo-shell .platinum-scene[data-outcome="lose"] .prize{background:
  radial-gradient(75% 28% at 10% 0%,rgba(246,214,140,1),rgba(246,214,140,0) 72%),
  radial-gradient(35% 40% at 0% 40%,rgba(140,212,255,.65),rgba(140,212,255,0) 70%),
  radial-gradient(70% 38% at 100% 100%,rgba(60,125,215,.65),rgba(60,125,215,0) 70%),
@@ -278,7 +278,7 @@ body.demo-shell .phone .platinum-scene.lost[data-outcome="lose"] .lose-prize .lt
 .platinum-scene .lt-timer .tm-d{position:relative;display:inline-block;width:.62em;height:16px;font-style:normal;color:#7F4DFF;-webkit-text-fill-color:#7F4DFF}
 .platinum-scene .lt-timer .tm-d>span{position:absolute;top:0;left:0;right:0;bottom:0;text-align:center}
 .platinum-scene .lt-timer .tm-c{width:4px;text-align:center;color:#F0F0FF;-webkit-text-fill-color:#F0F0FF}
-@media (prefers-reduced-motion:reduce){.platinum-scene .lt-timer .tm-d>span{animation:none!important}}
+.platinum-scene.ps-reduced .lt-timer .tm-d>span{animation:none!important}
 
 .platinum-scene .prize canvas.wn-dust{width:100%;height:100%}
 

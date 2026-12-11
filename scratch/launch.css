@@ -1,0 +1,40 @@
+#cor-pick > [hidden] {
+  display: none !important;
+}
+
+#cor-install {
+  width: min(100%, 420px);
+  margin: auto;
+}
+
+#cor-install img {
+  display: block;
+  margin-bottom: 20px;
+  border-radius: 15px;
+}
+
+.cor-test #cor-install h1 {
+  margin-bottom: 12px;
+}
+
+.cor-test #cor-install p,
+#cor-install li {
+  color: #e5e1eb;
+  font: 400 16px/1.45 Inter, sans-serif;
+}
+
+#cor-install ol {
+  padding-inline-start: 22px;
+  margin: 18px 0;
+}
+
+#cor-install li + li {
+  margin-top: 8px;
+}
+
+.cor-test #cor-install button {
+  width: 100%;
+  margin-top: 8px;
+  background: #302e36;
+  color: #fff;
+}
